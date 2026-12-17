@@ -26,9 +26,9 @@ const en = {
   "nav.vault": "Security",
   "nav.pricing": "Pricing",
   "nav.get": "Install",
-  "hero.meta": "macOS 13+ · Apple Silicon & Intel · Zero cloud accounts",
+  "hero.meta": "macOS 13+ · Windows 10/11 · Linux · Local-first",
   "hero.h1": 'Shared context and vault<br />for all your AI agents.',
-  "hero.lead": "One local macOS app & MCP server: compact project passports, a Kanban board for tasks, and AES-GCM encrypted API keys that agents use without ever seeing them in chat.",
+  "hero.lead": "One local app & MCP server for macOS, Windows, and Linux: compact project passports, a Kanban board for tasks, and AES-GCM encrypted API keys that agents use without ever seeing them in chat.",
   "hero.copy": "Copy",
   "hero.dmg": "Download (macOS / Win / Linux)",
   "hero.trial": "14-day Pro trial",
@@ -118,6 +118,96 @@ let currentShot = "overview";
 let currentPlan = "yearly";
 const ruCache = {};
 
+function detectOS() {
+  const ua = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || "").toLowerCase();
+  if (ua.includes("win")) return "windows";
+  if (ua.includes("linux") && !ua.includes("android")) return "linux";
+  return "macos";
+}
+
+let currentOS = detectOS();
+let releaseState = {
+  tag: "v1.1.0",
+  releasesUrl: "https://github.com/ContextKey/ContextKey/releases/latest",
+  macosDmg: "https://github.com/ContextKey/ContextKey/releases/download/v1.1.0/ContextKey-1.1.0.dmg",
+  winExe: "https://github.com/ContextKey/ContextKey/releases/download/v1.1.0/ContextKey_1.1.0_x64-setup.exe",
+  winMsi: "https://github.com/ContextKey/ContextKey/releases/download/v1.1.0/ContextKey_1.1.0_x64_en-US.msi",
+  linuxAppImage: "https://github.com/ContextKey/ContextKey/releases/download/v1.1.0/ContextKey_1.1.0_amd64.AppImage",
+  linuxDeb: "https://github.com/ContextKey/ContextKey/releases/download/v1.1.0/ContextKey_1.1.0_amd64.deb"
+};
+
+function renderInstallOS() {
+  const brewRow = document.getElementById("brewRow");
+  const primary = document.getElementById("primaryDownloadBtn");
+  const secondary = document.getElementById("secondaryDownloadBtn");
+  const hint = document.getElementById("installHint");
+  const allLink = document.getElementById("allReleasesLink");
+  if (!primary || !hint) return;
+
+  document.querySelectorAll(".os-tab").forEach((b) => {
+    b.classList.toggle("active", b.dataset.os === currentOS);
+  });
+
+  if (currentOS === "windows") {
+    if (brewRow) brewRow.hidden = true;
+    primary.href = releaseState.winExe;
+    primary.textContent = lang === "ru" ? "Скачать для Windows (.exe)" : "Download for Windows (.exe)";
+    if (secondary) {
+      secondary.hidden = false;
+      secondary.href = releaseState.winMsi;
+      secondary.textContent = lang === "ru" ? "Установщик .msi" : ".msi installer";
+    }
+    hint.innerHTML = lang === "ru"
+      ? "Windows 10/11 (x64) · Обычный установщик с автообновлением. При окне SmartScreen: <code>Подробнее → Выполнить в любом случае</code>."
+      : "Windows 10/11 (x64) · Standard installer with auto-updates. On SmartScreen: <code>More info → Run anyway</code>.";
+  } else if (currentOS === "linux") {
+    if (brewRow) brewRow.hidden = true;
+    primary.href = releaseState.linuxAppImage;
+    primary.textContent = lang === "ru" ? "Скачать для Linux (.AppImage)" : "Download for Linux (.AppImage)";
+    if (secondary) {
+      secondary.hidden = false;
+      secondary.href = releaseState.linuxDeb;
+      secondary.textContent = lang === "ru" ? "Пакет .deb" : ".deb package";
+    }
+    hint.innerHTML = lang === "ru"
+      ? "Запуск AppImage: <code>chmod +x ContextKey_*.AppImage && ./ContextKey_*.AppImage</code> (или <code>sudo apt install ./ContextKey_*.deb</code>)."
+      : "Run AppImage: <code>chmod +x ContextKey_*.AppImage && ./ContextKey_*.AppImage</code> (or <code>sudo apt install ./ContextKey_*.deb</code>).";
+  } else {
+    if (brewRow) brewRow.hidden = false;
+    primary.href = releaseState.macosDmg;
+    primary.textContent = lang === "ru" ? "Скачать для macOS (.dmg)" : "Download for macOS (.dmg)";
+    if (secondary) secondary.hidden = true;
+    hint.innerHTML = lang === "ru"
+      ? "Для установки из .dmg выполните один раз: <code>xattr -dr com.apple.quarantine /Applications/ContextKey.app</code>"
+      : "After installing .dmg, run once: <code>xattr -dr com.apple.quarantine /Applications/ContextKey.app</code>";
+  }
+
+  if (allLink) {
+    allLink.href = releaseState.releasesUrl;
+    allLink.textContent = lang === "ru"
+      ? `Все файлы релиза ${releaseState.tag} на GitHub →`
+      : `All ${releaseState.tag} release files on GitHub →`;
+  }
+}
+
+fetch("https://api.github.com/repos/ContextKey/ContextKey/releases/latest")
+  .then((r) => (r.ok ? r.json() : null))
+  .then((data) => {
+    if (!data || !Array.isArray(data.assets)) return;
+    const find = (re) => data.assets.find((a) => re.test(a.name))?.browser_download_url;
+    releaseState = {
+      tag: data.tag_name || releaseState.tag,
+      releasesUrl: data.html_url || releaseState.releasesUrl,
+      macosDmg: find(/\.dmg$/i) || releaseState.macosDmg,
+      winExe: find(/-setup\.exe$/i) || find(/\.exe$/i) || releaseState.winExe,
+      winMsi: find(/\.msi$/i) || releaseState.winMsi,
+      linuxAppImage: find(/\.AppImage$/i) || releaseState.linuxAppImage,
+      linuxDeb: find(/\.deb$/i) || releaseState.linuxDeb
+    };
+    renderInstallOS();
+  })
+  .catch(() => {});
+
 document.querySelectorAll("[data-i18n]").forEach((el) => {
   ruCache[el.dataset.i18n] = el.innerHTML;
 });
@@ -133,6 +223,7 @@ function setLang(next) {
   });
   setShot(currentShot);
   setPlan(currentPlan);
+  renderInstallOS();
 }
 
 function setShot(key) {
@@ -157,6 +248,10 @@ function setPlan(plan) {
 }
 
 document.getElementById("langBtn").addEventListener("click", () => setLang(lang === "ru" ? "en" : "ru"));
+document.querySelectorAll(".os-tab").forEach((b) => b.addEventListener("click", () => {
+  currentOS = b.dataset.os;
+  renderInstallOS();
+}));
 document.querySelectorAll(".sc-tab").forEach((b) => b.addEventListener("click", () => setShot(b.dataset.shot)));
 document.querySelectorAll(".seg").forEach((b) => b.addEventListener("click", () => setPlan(b.dataset.plan)));
 
