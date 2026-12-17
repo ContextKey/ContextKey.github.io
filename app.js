@@ -30,7 +30,7 @@ const en = {
   "hero.h1": 'Shared context and vault<br />for all your AI agents.',
   "hero.lead": "One local macOS app & MCP server: compact project passports, a Kanban board for tasks, and AES-GCM encrypted API keys that agents use without ever seeing them in chat.",
   "hero.copy": "Copy",
-  "hero.dmg": "Download .dmg",
+  "hero.dmg": "Download (macOS / Win / Linux)",
   "hero.trial": "14-day Pro trial",
   "hero.hint": 'After installing .dmg, run once: <code>xattr -dr com.apple.quarantine /Applications/ContextKey.app</code>',
   "shot.overview": "Overview & charts",
