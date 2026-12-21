@@ -1,5 +1,7 @@
 const shots = {
   overview: { src: "assets/shots/overview.png", ru: "ContextKey — Обзор рабочего пространства", en: "ContextKey — Workspace Overview" },
+  agent_rules: { src: "assets/shots/agent_rules.png", ru: "ContextKey — Студия правил агентов", en: "ContextKey — Agent Rules Studio" },
+  map: { src: "assets/shots/map.png", ru: "ContextKey — Граф связей проектов", en: "ContextKey — Project Graph View" },
   tasks: { src: "assets/shots/tasks.png", ru: "ContextKey — Канбан задач и подзадачи", en: "ContextKey — Kanban & Subtasks" },
   projects: { src: "assets/shots/projects.png", ru: "ContextKey — Паспорта проектов", en: "ContextKey — Project Passports" },
   analytics: { src: "assets/shots/analytics.png", ru: "ContextKey — Статистика и тепловая карта", en: "ContextKey — Analytics & Heatmap" },
@@ -34,6 +36,8 @@ const en = {
   "hero.trial": "14-day Pro trial",
   "hero.hint": 'After installing .dmg, run once: <code>xattr -dr com.apple.quarantine /Applications/ContextKey.app</code>',
   "shot.overview": "Overview & charts",
+  "shot.agent_rules": "Agent Rules",
+  "shot.map": "Graph View",
   "shot.tasks": "Task board",
   "shot.projects": "Project passports",
   "shot.analytics": "Analytics",
@@ -127,13 +131,13 @@ function detectOS() {
 
 let currentOS = detectOS();
 let releaseState = {
-  tag: "v2.1.1",
+  tag: "v2.1.2",
   releasesUrl: "https://github.com/ContextKey/ContextKey/releases/latest",
-  macosDmg: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.1/ContextKey-2.1.1.dmg",
-  winExe: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.1/ContextKey_2.1.1_x64-setup.exe",
-  winMsi: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.1/ContextKey_2.1.1_x64_en-US.msi",
-  linuxAppImage: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.1/ContextKey_2.1.1_amd64.AppImage",
-  linuxDeb: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.1/ContextKey_2.1.1_amd64.deb"
+  macosDmg: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.2/ContextKey-2.1.2.dmg",
+  winExe: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.2/ContextKey_2.1.2_x64-setup.exe",
+  winMsi: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.2/ContextKey_2.1.2_x64_en-US.msi",
+  linuxAppImage: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.2/ContextKey_2.1.2_amd64.AppImage",
+  linuxDeb: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.2/ContextKey_2.1.2_amd64.deb"
 };
 
 function renderInstallOS() {
@@ -244,7 +248,7 @@ function setPlan(plan) {
   const p = plans[lang][plan];
   document.getElementById("proPrice").textContent = p.price;
   document.getElementById("proPeriod").textContent = p.period;
-  document.querySelectorAll(".seg").forEach((b) => b.classList.toggle("active", b.dataset.plan === plan));
+  document.querySelectorAll(".seg[data-plan]").forEach((b) => b.classList.toggle("active", b.dataset.plan === plan));
 }
 
 document.getElementById("langBtn").addEventListener("click", () => setLang(lang === "ru" ? "en" : "ru"));
@@ -253,7 +257,7 @@ document.querySelectorAll(".os-tab").forEach((b) => b.addEventListener("click", 
   renderInstallOS();
 }));
 document.querySelectorAll(".sc-tab").forEach((b) => b.addEventListener("click", () => setShot(b.dataset.shot)));
-document.querySelectorAll(".seg").forEach((b) => b.addEventListener("click", () => setPlan(b.dataset.plan)));
+document.querySelectorAll(".seg[data-plan]").forEach((b) => b.addEventListener("click", () => setPlan(b.dataset.plan)));
 
 document.getElementById("copyBrew").addEventListener("click", async () => {
   await navigator.clipboard.writeText(document.getElementById("brewCmd").textContent);
@@ -371,20 +375,14 @@ document.querySelectorAll("#guideTabs [data-guide]").forEach((btn) => {
     document.querySelectorAll("#guideTabs [data-guide]").forEach((b) => b.classList.toggle("active", b === btn));
     const pathEl = document.getElementById("guidePath");
     const codeEl = document.getElementById("guideSnippet");
-    if (pathEl) pathEl.innerHTML = `Файл: <code>${g.path}</code>`;
-    if (codeEl) codeEl.textContent = g.code;
+    if (pathEl) pathEl.innerHTML = `${lang === "ru" ? "Файл" : "File"}: <code>${g.path}</code>`;
+    const binPath = currentOS === "windows"
+      ? "%LOCALAPPDATA%\\\\ContextKey\\\\contextkey-mcp.exe"
+      : currentOS === "linux"
+        ? "~/.local/share/ContextKey/bin/contextkey-mcp"
+        : "/Applications/ContextKey.app/Contents/Resources/contextkey-mcp";
+    if (codeEl) codeEl.textContent = g.code.replaceAll("/Applications/ContextKey.app/Contents/Resources/contextkey-mcp", binPath);
   });
 });
-
-// Auto-sync version badge with latest GitHub release
-fetch("https://api.github.com/repos/ContextKey/ContextKey/releases/latest")
-  .then((r) => (r.ok ? r.json() : null))
-  .then((rel) => {
-    if (!rel || !rel.tag_name) return;
-    const ver = String(rel.tag_name).replace(/^v/, "");
-    const badge = document.getElementById("versionBadge");
-    if (badge) badge.textContent = ver;
-  })
-  .catch(() => {});
 
 setLang(lang);

@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ContextKey — Память, задачи и сейф ключей для ИИ-агентов</title>
-  <meta name="description" content="Нативное macOS-приложение и MCP-сервер: общая память, задачи, паспорта проектов и зашифрованный сейф API-ключей для Cursor, Claude Code, Antigravity и Codex." />
+  <meta name="description" content="Локальное приложение для macOS, Windows и Linux и MCP-сервер: общая память, задачи, паспорта проектов, правила агентов и зашифрованный сейф API-ключей." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ContextKey — Shared context & encrypted vault for AI agents" />
   <meta property="og:description" content="Local-first desktop app & MCP server for macOS, Windows, and Linux: project passports, Kanban tasks, Graph View, and AES-GCM encrypted API keys." />
-  <meta property="og:image" content="assets/shots/overview.png" />
+  <meta property="og:image" content="https://contextkey.github.io/assets/shots/overview.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ContextKey — Memory, Tasks & Vault for AI Agents" />
-  <meta name="twitter:image" content="assets/shots/overview.png" />
+  <meta name="twitter:image" content="https://contextkey.github.io/assets/shots/overview.png" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -23,7 +23,7 @@
       <a href="#top" class="logo">
         <img src="assets/icon.png" alt="ContextKey" />
         <span>ContextKey</span>
-        <kbd id="versionBadge">2.1.1</kbd>
+        <kbd id="versionBadge">2.1.2</kbd>
       </a>
       <nav class="topnav">
         <a href="#showcase" data-i18n="nav.app">Интерфейс</a>
@@ -66,13 +66,13 @@
         </div>
 
         <div class="install-links">
-          <a id="primaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v2.1.1/ContextKey-2.1.1.dmg" class="btn-solid btn-lg">Скачать для macOS (.dmg)</a>
-          <a id="secondaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v2.1.1/ContextKey_2.1.1_x64_en-US.msi" class="btn-outline btn-lg" hidden>.msi</a>
+          <a id="primaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v2.1.2/ContextKey-2.1.2.dmg" class="btn-solid btn-lg">Скачать для macOS (.dmg)</a>
+          <a id="secondaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v2.1.2/ContextKey_2.1.2_x64_en-US.msi" class="btn-outline btn-lg" hidden>.msi</a>
           <a href="#pricing" class="btn-outline btn-lg" data-i18n="hero.trial">14 дней Pro бесплатно</a>
         </div>
 
         <p id="installHint" class="install-hint">Для установки из .dmg выполните один раз: <code>xattr -dr com.apple.quarantine /Applications/ContextKey.app</code></p>
-        <a id="allReleasesLink" href="https://github.com/ContextKey/ContextKey/releases/latest" target="_blank" rel="noopener" class="all-releases-link">Все файлы релиза v2.1.1 на GitHub →</a>
+        <a id="allReleasesLink" href="https://github.com/ContextKey/ContextKey/releases/latest" target="_blank" rel="noopener" class="all-releases-link">Все файлы релиза v2.1.2 на GitHub →</a>
       </div>
     </section>
 
@@ -80,6 +80,8 @@
     <section id="showcase" class="showcase container reveal">
       <div class="showcase-tabs" role="tablist">
         <button class="sc-tab active" data-shot="overview" data-i18n="shot.overview">Обзор и графики</button>
+        <button class="sc-tab" data-shot="agent_rules" data-i18n="shot.agent_rules">Правила агентов</button>
+        <button class="sc-tab" data-shot="map" data-i18n="shot.map">Граф связей</button>
         <button class="sc-tab" data-shot="tasks" data-i18n="shot.tasks">Канбан задач</button>
         <button class="sc-tab" data-shot="projects" data-i18n="shot.projects">Паспорта проектов</button>
         <button class="sc-tab" data-shot="analytics" data-i18n="shot.analytics">Статистика</button>
@@ -241,7 +243,7 @@
     <!-- CHANGELOG -->
     <section id="changelog" class="container section-pad reveal">
       <div class="vault-box spotlight" style="display:block">
-        <p class="eyebrow">CHANGELOG · v2.1.0</p>
+        <p class="eyebrow">CHANGELOG · v2.1.2</p>
         <h2 class="h2" style="margin-bottom:14px">Что нового в ContextKey 2.1</h2>
         <div class="hairline-grid" style="margin-top:0">
           <div class="hg-cell">
