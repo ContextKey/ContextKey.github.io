@@ -127,13 +127,13 @@ function detectOS() {
 
 let currentOS = detectOS();
 let releaseState = {
-  tag: "v2.0.0",
+  tag: "v2.1.0",
   releasesUrl: "https://github.com/ContextKey/ContextKey/releases/latest",
-  macosDmg: "https://github.com/ContextKey/ContextKey/releases/download/v2.0.0/ContextKey-2.0.0.dmg",
-  winExe: "https://github.com/ContextKey/ContextKey/releases/download/v2.0.0/ContextKey_2.0.0_x64-setup.exe",
-  winMsi: "https://github.com/ContextKey/ContextKey/releases/download/v2.0.0/ContextKey_2.0.0_x64_en-US.msi",
-  linuxAppImage: "https://github.com/ContextKey/ContextKey/releases/download/v2.0.0/ContextKey_2.0.0_amd64.AppImage",
-  linuxDeb: "https://github.com/ContextKey/ContextKey/releases/download/v2.0.0/ContextKey_2.0.0_amd64.deb"
+  macosDmg: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.0/ContextKey-2.1.0.dmg",
+  winExe: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.0/ContextKey_2.1.0_x64-setup.exe",
+  winMsi: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.0/ContextKey_2.1.0_x64_en-US.msi",
+  linuxAppImage: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.0/ContextKey_2.1.0_amd64.AppImage",
+  linuxDeb: "https://github.com/ContextKey/ContextKey/releases/download/v2.1.0/ContextKey_2.1.0_amd64.deb"
 };
 
 function renderInstallOS() {

@@ -23,7 +23,7 @@
       <a href="#top" class="logo">
         <img src="assets/icon.png" alt="ContextKey" />
         <span>ContextKey</span>
-        <kbd id="versionBadge">2.0.0</kbd>
+        <kbd id="versionBadge">2.1.0</kbd>
       </a>
       <nav class="topnav">
         <a href="#showcase" data-i18n="nav.app">Интерфейс</a>
@@ -66,13 +66,13 @@
         </div>
 
         <div class="install-links">
-          <a id="primaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v2.0.0/ContextKey-2.0.0.dmg" class="btn-solid btn-lg">Скачать для macOS (.dmg)</a>
-          <a id="secondaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v2.0.0/ContextKey_2.0.0_x64_en-US.msi" class="btn-outline btn-lg" hidden>.msi</a>
+          <a id="primaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v2.1.0/ContextKey-2.1.0.dmg" class="btn-solid btn-lg">Скачать для macOS (.dmg)</a>
+          <a id="secondaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v2.1.0/ContextKey_2.1.0_x64_en-US.msi" class="btn-outline btn-lg" hidden>.msi</a>
           <a href="#pricing" class="btn-outline btn-lg" data-i18n="hero.trial">14 дней Pro бесплатно</a>
         </div>
 
         <p id="installHint" class="install-hint">Для установки из .dmg выполните один раз: <code>xattr -dr com.apple.quarantine /Applications/ContextKey.app</code></p>
-        <a id="allReleasesLink" href="https://github.com/ContextKey/ContextKey/releases/latest" target="_blank" rel="noopener" class="all-releases-link">Все файлы релиза v2.0.0 на GitHub →</a>
+        <a id="allReleasesLink" href="https://github.com/ContextKey/ContextKey/releases/latest" target="_blank" rel="noopener" class="all-releases-link">Все файлы релиза v2.1.0 на GitHub →</a>
       </div>
     </section>
 
@@ -241,24 +241,24 @@
     <!-- CHANGELOG -->
     <section id="changelog" class="container section-pad reveal">
       <div class="vault-box spotlight" style="display:block">
-        <p class="eyebrow">CHANGELOG · v2.0</p>
-        <h2 class="h2" style="margin-bottom:14px">Что нового в ContextKey 2.0</h2>
+        <p class="eyebrow">CHANGELOG · v2.1.0</p>
+        <h2 class="h2" style="margin-bottom:14px">Что нового в ContextKey 2.1</h2>
         <div class="hairline-grid" style="margin-top:0">
           <div class="hg-cell">
-            <h3>Graph View 2.0 (⌘G)</h3>
-            <p>Живая 60fps физика как в Obsidian, ровные связи, хабы проектов и «Личного», явные «Связанные проекты» и зум к курсору.</p>
+            <h3>Правила агентов (Studio)</h3>
+            <p>4 пресета поведения, 5-шаговые ползунки (<code>1/5…5/5</code>), ручной редактор системного промпта, предпросмотр файла и откат бэкапа в 1 клик.</p>
           </div>
           <div class="hg-cell">
-            <h3>«Обо мне» и язык памяти ИИ</h3>
-            <p>Отдельный профиль стиля речи и правил, выбор языка записей агентов (<code>Auto / RU / EN / Chat</code>) и офлайн-мост <code>.contextkey-inbox.md</code> для Dots/ChatGPT.</p>
+            <h3>Раздельные токены и детектор дублей</h3>
+            <p>Отдельные счётчики <code>MCP v2</code>, <code>Style</code> и <code>Другое</code>, раздельное удаление блоков и предупреждение <code>Дублирует стиль</code>.</p>
           </div>
           <div class="hg-cell">
-            <h3>20+ ИИ-клиентов и сканер сессий</h3>
-            <p>Добавлены Roo Code, Continue.dev, Junie, Trae, Factory Droid, Augment, Amazon Q, LM Studio, исправлен Hermes, плюс привязка локальных чатов к проектам.</p>
+            <h3>Graph View 2.0 &amp; «Обо мне»</h3>
+            <p>Живая 60fps физика как в Obsidian, хабы проектов и «Личного», профиль стиля речи, выбор языка памяти ИИ и Touch ID для Сейфа.</p>
           </div>
           <div class="hg-cell">
-            <h3>SQLite WAL + FTS5 и Touch ID для Сейфа</h3>
-            <p>Быстрый полнотекстовый поиск BM25 в <code>contextkey-core</code>, блокировка Сейфа ключей по Touch ID и автоблокировка при потере фокуса.</p>
+            <h3>Защита путей и Safe Mode</h3>
+            <p><code>workingDirectory</code> не перехватывает вложенные Git-репозитории, а любого агента можно перевести в режим <code>Safe Mode (Read-Only)</code>.</p>
           </div>
         </div>
       </div>
