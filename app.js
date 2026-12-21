@@ -53,7 +53,7 @@ const en = {
   "vt.1": "names and masked hints only (sk-••••9f2a)",
   "vt.2": "writes .env (0600) + .gitignore check",
   "vt.3": "runs command with env and replaces leaks with [REDACTED]",
-  "g1.t": "21 MCP tools",
+  "g1.t": "23 MCP tools",
   "g1.d": "Memory, suggestions, tasks, project passports and secrets. Single JSON store with atomic writes and POSIX <code>flock</code>.",
   "g2.t": "Seamless updates",
   "g2.d": "When the app updates, running <code>contextkey-mcp</code> hot-swaps itself via <code>execv</code> without breaking active chats.",
@@ -127,13 +127,13 @@ function detectOS() {
 
 let currentOS = detectOS();
 let releaseState = {
-  tag: "v1.1.0",
+  tag: "v2.0.0",
   releasesUrl: "https://github.com/ContextKey/ContextKey/releases/latest",
-  macosDmg: "https://github.com/ContextKey/ContextKey/releases/download/v1.1.0/ContextKey-1.1.0.dmg",
-  winExe: "https://github.com/ContextKey/ContextKey/releases/download/v1.1.0/ContextKey_1.1.0_x64-setup.exe",
-  winMsi: "https://github.com/ContextKey/ContextKey/releases/download/v1.1.0/ContextKey_1.1.0_x64_en-US.msi",
-  linuxAppImage: "https://github.com/ContextKey/ContextKey/releases/download/v1.1.0/ContextKey_1.1.0_amd64.AppImage",
-  linuxDeb: "https://github.com/ContextKey/ContextKey/releases/download/v1.1.0/ContextKey_1.1.0_amd64.deb"
+  macosDmg: "https://github.com/ContextKey/ContextKey/releases/download/v2.0.0/ContextKey-2.0.0.dmg",
+  winExe: "https://github.com/ContextKey/ContextKey/releases/download/v2.0.0/ContextKey_2.0.0_x64-setup.exe",
+  winMsi: "https://github.com/ContextKey/ContextKey/releases/download/v2.0.0/ContextKey_2.0.0_x64_en-US.msi",
+  linuxAppImage: "https://github.com/ContextKey/ContextKey/releases/download/v2.0.0/ContextKey_2.0.0_amd64.AppImage",
+  linuxDeb: "https://github.com/ContextKey/ContextKey/releases/download/v2.0.0/ContextKey_2.0.0_amd64.deb"
 };
 
 function renderInstallOS() {
@@ -296,5 +296,95 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
 }, { threshold: 0.1 });
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+// Interactive token & vault simulator
+const simModes = {
+  without: {
+    label: "Обычный чат без ContextKey",
+    tokens: "~14 200 tokens",
+    bad: true,
+    code: `1. Scans README.md, package.json, Cargo.toml, project.yml (~6 400 tok)\n2. Lists directory tree & reads unrelated files (~5 900 tok)\n3. Still has NO idea about open tasks, blockers, or handoffs (~1 900 tok)\n4. Repeats the entire scan on every single new chat window`
+  },
+  context: {
+    label: 'project_context("ContextKey", maxChars: 1500)',
+    tokens: "~340 tokens (−97%)",
+    bad: false,
+    code: `# Project: ContextKey\nWriteLang: en\nRepo:  ~/Проекты/ContextKey\nStack: Swift 5.10, SwiftUI, Rust/Tauri, MCP stdio\nBuild: xcodegen generate && xcodebuild build\nTest:  Scripts/verify_cli.py (74/74)\nTasks: [inProgress] v1.3 Token Profiler (2/4)\nRules: Use task_comment_add; never store raw secrets`
+  },
+  vault: {
+    label: 'secret_exec("curl -H Authorization: Bearer $OPENAI_API_KEY ...")',
+    tokens: "0 leaked keys",
+    bad: false,
+    code: `> Vault decrypts OPENAI_API_KEY (sk-••••9f2a) in memory only\n> Injects env var directly into child process\n> stdout/stderr scrubbed before returning to LLM:\n\nHTTP/1.1 200 OK\nAuthorization: Bearer [REDACTED]`
+  }
+};
+
+document.querySelectorAll("#simTabs [data-sim]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const mode = simModes[btn.dataset.sim];
+    if (!mode) return;
+    document.querySelectorAll("#simTabs [data-sim]").forEach((b) => b.classList.toggle("active", b === btn));
+    const lbl = document.getElementById("simLabel");
+    const tok = document.getElementById("simTokens");
+    const code = document.getElementById("simCode");
+    if (lbl) lbl.textContent = mode.label;
+    if (tok) {
+      tok.textContent = mode.tokens;
+      tok.className = mode.bad ? "num-bad" : "num-good";
+    }
+    if (code) code.textContent = mode.code;
+  });
+});
+
+// Client setup guide tabs
+const clientGuides = {
+  cursor: {
+    path: "~/.cursor/mcp.json",
+    code: `{\n  "mcpServers": {\n    "contextkey": {\n      "command": "/Applications/ContextKey.app/Contents/Resources/contextkey-mcp",\n      "args": ["--connection", "YOUR_PROFILE_UUID"]\n    }\n  }\n}`
+  },
+  claude: {
+    path: "~/.claude.json",
+    code: `{\n  "mcpServers": {\n    "contextkey": {\n      "command": "/Applications/ContextKey.app/Contents/Resources/contextkey-mcp",\n      "args": ["--connection", "YOUR_PROFILE_UUID"]\n    }\n  }\n}`
+  },
+  antigravity: {
+    path: "~/.gemini/config/mcp_config.json",
+    code: `{\n  "mcpServers": {\n    "contextkey": {\n      "command": "/Applications/ContextKey.app/Contents/Resources/contextkey-mcp",\n      "args": ["--connection", "YOUR_PROFILE_UUID"]\n    }\n  }\n}`
+  },
+  codex: {
+    path: "~/.codex/config.toml",
+    code: `[mcp_servers.contextkey]\ncommand = "/Applications/ContextKey.app/Contents/Resources/contextkey-mcp"\nargs = ["--connection", "YOUR_PROFILE_UUID"]`
+  },
+  vscode: {
+    path: ".vscode/mcp.json",
+    code: `{\n  "servers": {\n    "contextkey": {\n      "type": "stdio",\n      "command": "/Applications/ContextKey.app/Contents/Resources/contextkey-mcp",\n      "args": ["--connection", "YOUR_PROFILE_UUID"]\n    }\n  }\n}`
+  },
+  windsurf: {
+    path: "~/.codeium/windsurf/mcp_config.json",
+    code: `{\n  "mcpServers": {\n    "contextkey": {\n      "command": "/Applications/ContextKey.app/Contents/Resources/contextkey-mcp",\n      "args": ["--connection", "YOUR_PROFILE_UUID"]\n    }\n  }\n}`
+  }
+};
+
+document.querySelectorAll("#guideTabs [data-guide]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const g = clientGuides[btn.dataset.guide];
+    if (!g) return;
+    document.querySelectorAll("#guideTabs [data-guide]").forEach((b) => b.classList.toggle("active", b === btn));
+    const pathEl = document.getElementById("guidePath");
+    const codeEl = document.getElementById("guideSnippet");
+    if (pathEl) pathEl.innerHTML = `Файл: <code>${g.path}</code>`;
+    if (codeEl) codeEl.textContent = g.code;
+  });
+});
+
+// Auto-sync version badge with latest GitHub release
+fetch("https://api.github.com/repos/ContextKey/ContextKey/releases/latest")
+  .then((r) => (r.ok ? r.json() : null))
+  .then((rel) => {
+    if (!rel || !rel.tag_name) return;
+    const ver = String(rel.tag_name).replace(/^v/, "");
+    const badge = document.getElementById("versionBadge");
+    if (badge) badge.textContent = ver;
+  })
+  .catch(() => {});
 
 setLang(lang);

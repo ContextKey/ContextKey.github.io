@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ContextKey — Память, задачи и сейф ключей для ИИ-агентов</title>
   <meta name="description" content="Нативное macOS-приложение и MCP-сервер: общая память, задачи, паспорта проектов и зашифрованный сейф API-ключей для Cursor, Claude Code, Antigravity и Codex." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ContextKey — Shared context & encrypted vault for AI agents" />
+  <meta property="og:description" content="Local-first desktop app & MCP server for macOS, Windows, and Linux: project passports, Kanban tasks, Graph View, and AES-GCM encrypted API keys." />
+  <meta property="og:image" content="assets/shots/overview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ContextKey — Memory, Tasks & Vault for AI Agents" />
+  <meta name="twitter:image" content="assets/shots/overview.png" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -16,7 +23,7 @@
       <a href="#top" class="logo">
         <img src="assets/icon.png" alt="ContextKey" />
         <span>ContextKey</span>
-        <kbd>1.0</kbd>
+        <kbd id="versionBadge">1.1.0</kbd>
       </a>
       <nav class="topnav">
         <a href="#showcase" data-i18n="nav.app">Интерфейс</a>
@@ -101,12 +108,18 @@
         <div class="marquee-group">
           <span>Claude Desktop</span><span>Claude Code</span><span>Cursor</span><span>Antigravity</span>
           <span>Windsurf</span><span>VS Code</span><span>Codex</span><span>OpenCode</span>
-          <span>Zed</span><span>Cline</span><span>WorkBuddy</span>
+          <span>Zed</span><span>Cline</span><span>WorkBuddy</span><span>Hermes</span>
+          <span>Roo Code</span><span>Continue.dev</span><span>Junie</span><span>Trae</span>
+          <span>Factory Droid</span><span>Augment</span><span>Amazon Q</span><span>LM Studio</span>
+          <span>Dots / ChatGPT</span>
         </div>
         <div class="marquee-group" aria-hidden="true">
           <span>Claude Desktop</span><span>Claude Code</span><span>Cursor</span><span>Antigravity</span>
           <span>Windsurf</span><span>VS Code</span><span>Codex</span><span>OpenCode</span>
-          <span>Zed</span><span>Cline</span><span>WorkBuddy</span>
+          <span>Zed</span><span>Cline</span><span>WorkBuddy</span><span>Hermes</span>
+          <span>Roo Code</span><span>Continue.dev</span><span>Junie</span><span>Trae</span>
+          <span>Factory Droid</span><span>Augment</span><span>Amazon Q</span><span>LM Studio</span>
+          <span>Dots / ChatGPT</span>
         </div>
       </div>
     </section>
@@ -121,32 +134,20 @@
         <p class="muted-p" data-i18n="arch.p">Вместо того чтобы каждый новый чат сканировал весь репозиторий, ContextKey отдаёт сжатый структурированный паспорт через <code>project_context</code>.</p>
       </div>
 
-      <div class="compare-grid">
-        <div class="panel spotlight">
-          <div class="panel-top">
-            <span class="tag-muted" data-i18n="cmp.without">Обычный чат</span>
-            <span class="num-bad">~14 200 tokens</span>
-          </div>
-          <ul class="step-list bad">
-            <li data-i18n="cmp.w1">Читает README, package.json, Makefile, структуру папок</li>
-            <li data-i18n="cmp.w2">Не знает актуальные незакрытые задачи и блокеры</li>
-            <li data-i18n="cmp.w3">В следующем окне чата забывает всё и начинает заново</li>
-          </ul>
+      <div class="seg-switch" id="simTabs" role="tablist" style="margin-bottom:14px;flex-wrap:wrap">
+        <button class="seg active" data-sim="without">Обычный чат (~14 200 tok)</button>
+        <button class="seg" data-sim="context">project_context (~340 tok)</button>
+        <button class="seg" data-sim="vault">secret_exec ([REDACTED])</button>
+      </div>
+      <div class="panel panel-accent spotlight" id="simOutput">
+        <div class="panel-top">
+          <span class="tag-accent" id="simLabel">Обычный чат без ContextKey</span>
+          <span class="num-bad" id="simTokens">~14 200 tokens</span>
         </div>
-
-        <div class="panel panel-accent spotlight">
-          <div class="panel-top">
-            <span class="tag-accent">project_context("ContextKey")</span>
-            <span class="num-good">~340 tokens</span>
-          </div>
-          <pre class="code-preview"><code># Project: ContextKey
-Repo:  ~/Проекты/ContextKey
-Stack: Swift 5.10, SwiftUI, CryptoKit, MCP stdio
-Build: xcodebuild -scheme ContextKey build
-Test:  Scripts/verify_cli.py
-Tasks: [inProgress] Сейф ключей (2/3)
-Rules: Один JSON-store (0600); без утечек в чат</code></pre>
-        </div>
+        <pre class="code-preview"><code id="simCode">1. Scans README.md, package.json, Cargo.toml, project.yml (~6 400 tok)
+2. Lists directory tree &amp; reads unrelated files (~5 900 tok)
+3. Still has NO idea about open tasks, blockers, or handoffs (~1 900 tok)
+4. Repeats the entire scan on every single new chat window</code></pre>
       </div>
     </section>
 
@@ -208,6 +209,57 @@ Rules: Один JSON-store (0600); без утечек в чат</code></pre>
         <div class="hg-cell spotlight">
           <h3 data-i18n="g4.t">Аналитика и Heatmap</h3>
           <p data-i18n="g4.d">Тепловая карта активности за 14 недель, среднее время цикла задач, процент подзадач и живой лог каждого вызова.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT GUIDES -->
+    <section id="guides" class="container section-pad reveal">
+      <div class="vault-box spotlight" style="display:block">
+        <p class="eyebrow">MCP SETUP GUIDES</p>
+        <h2 class="h2" style="margin-bottom:12px">Подключение любого ИИ-клиента за 10 секунд</h2>
+        <div class="seg-switch" id="guideTabs" role="tablist" style="margin-bottom:14px;flex-wrap:wrap">
+          <button class="seg active" data-guide="cursor">Cursor</button>
+          <button class="seg" data-guide="claude">Claude Code</button>
+          <button class="seg" data-guide="antigravity">Antigravity</button>
+          <button class="seg" data-guide="codex">Codex</button>
+          <button class="seg" data-guide="vscode">VS Code</button>
+          <button class="seg" data-guide="windsurf">Windsurf</button>
+        </div>
+        <p class="muted-p" id="guidePath" style="margin-bottom:8px">Файл: <code>~/.cursor/mcp.json</code></p>
+        <pre class="code-preview" id="guideSnippet"><code>{
+  "mcpServers": {
+    "contextkey": {
+      "command": "/Applications/ContextKey.app/Contents/Resources/contextkey-mcp",
+      "args": ["--connection", "YOUR_PROFILE_UUID"]
+    }
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- CHANGELOG -->
+    <section id="changelog" class="container section-pad reveal">
+      <div class="vault-box spotlight" style="display:block">
+        <p class="eyebrow">CHANGELOG · v2.0</p>
+        <h2 class="h2" style="margin-bottom:14px">Что нового в ContextKey 2.0</h2>
+        <div class="hairline-grid" style="margin-top:0">
+          <div class="hg-cell">
+            <h3>Graph View 2.0 (⌘G)</h3>
+            <p>Живая 60fps физика как в Obsidian, ровные связи, хабы проектов и «Личного», явные «Связанные проекты» и зум к курсору.</p>
+          </div>
+          <div class="hg-cell">
+            <h3>«Обо мне» и язык памяти ИИ</h3>
+            <p>Отдельный профиль стиля речи и правил, выбор языка записей агентов (<code>Auto / RU / EN / Chat</code>) и офлайн-мост <code>.contextkey-inbox.md</code> для Dots/ChatGPT.</p>
+          </div>
+          <div class="hg-cell">
+            <h3>20+ ИИ-клиентов и сканер сессий</h3>
+            <p>Добавлены Roo Code, Continue.dev, Junie, Trae, Factory Droid, Augment, Amazon Q, LM Studio, исправлен Hermes, плюс привязка локальных чатов к проектам.</p>
+          </div>
+          <div class="hg-cell">
+            <h3>SQLite WAL + FTS5 и Touch ID для Сейфа</h3>
+            <p>Быстрый полнотекстовый поиск BM25 в <code>contextkey-core</code>, блокировка Сейфа ключей по Touch ID и автоблокировка при потере фокуса.</p>
+          </div>
         </div>
       </div>
     </section>
