@@ -11,14 +11,12 @@ const shots = {
 
 const plans = {
   ru: {
-    yearly: { price: "$0", period: "/ Early Access" },
-    monthly: { price: "$0", period: "/ Early Access (позже $1/мес)" },
-    lifetime: { price: "$0", period: "/ Early Access (позже $25 навсегда)" }
+    early: { price: "$0", period: "/ Early Access" },
+    lifetime: { price: "$15", period: "/ единоразово (планируемая цена после EA)" }
   },
   en: {
-    yearly: { price: "$0", period: "/ Early Access" },
-    monthly: { price: "$0", period: "/ Early Access ($1/mo later)" },
-    lifetime: { price: "$0", period: "/ Early Access ($25 lifetime later)" }
+    early: { price: "$0", period: "/ Early Access" },
+    lifetime: { price: "$15", period: "/ one-time (planned post-EA)" }
   }
 };
 
@@ -28,19 +26,14 @@ const i18n = {
     "nav.arch": "Architecture",
     "nav.vault": "Security",
     "nav.pricing": "Pricing",
+    "nav.trust": "SHA-256",
     "nav.get": "Install",
     "hero.meta": "macOS 13+ · Windows 10/11 · Linux · 100% local, no cloud",
     "hero.h1": "Your AI agent remembers every project and uses your keys — without ever seeing them.",
-    "cmp.eyebrow": "COMPARISON",
-    "cmp.h2": "ContextKey vs. the alternatives",
-    "cmp.r1": "Local-first",
-    "cmp.r2": "Cross-agent MCP",
-    "cmp.r3": "Zero-leak secrets",
-    "cmp.r4": "Repo rules sync",
-    "cmp.r5": "Flat / free price",
-    "unsigned.t": "Why unsigned? (Open-Source & 0 ₽ Early Access)",
-    "unsigned.d": "ContextKey is open-source and free during Early Access, so we don't pay for Apple/Microsoft signing certificates yet. Verify it yourself: compare the SHA-256 in the release notes with <code>shasum -a 256 ContextKey-4.2.0.dmg</code>; install via <code>brew install --cask --no-quarantine ContextKey/tap/contextkey</code>; or check every artifact on VirusTotal.",
-    "hero.lead": "Zero-leak secrets vault & cross-agent control plane. 100% local, no cloud: AES-GCM secrets with <code>[REDACTED]</code> execution, unified rules across 21+ clients, and compact project handoffs in one MCP server.",
+    "hero.gatekeeper": "macOS Gatekeeper / Homebrew (unsigned Early Access)",
+    "unsigned.t": "Why unsigned? (Closed-Source Indie Early Access)",
+    "unsigned.d": "ContextKey is a closed-source, local-first indie app with no cloud and no telemetry. During Early Access it is free, so Apple/Microsoft signing certificates will be funded from the first revenue. Before running, compare the SHA-256 checksum from the release notes with <code>shasum -a 256 ContextKey-4.3.0.dmg</code> and verify artifacts on VirusTotal. Note: <code>secret_exec</code> output scrubbing prevents <em>accidental</em> leaks into chat logs, not deliberate exfiltration by arbitrary shell commands.",
+    "hero.lead": "Local secrets vault & cross-agent control plane. 100% local, no cloud: AES-GCM secrets with <code>[REDACTED]</code> output scrubbing, unified rules across 21+ MCP clients, and compact project handoffs in one local server.",
     "hero.copy": "Copy",
     "hero.earlyAccess": "Early Access — Free ($0)",
     "shot.overview": "Overview &amp; charts",
@@ -55,8 +48,8 @@ const i18n = {
     "arch.eyebrow": "WHY IT IS FASTER",
     "arch.h2": "Your agent knows the project in 1 call instead of 20 files",
     "arch.p": "Instead of scanning the whole repository on every new chat, ContextKey serves a compact structured brief via <code>project_context</code>.",
-    "sim.without": "Regular chat (~14 200 tok)",
-    "sim.context": "project_context (~340 tok)",
+    "sim.without": "Regular chat (full repo scan)",
+    "sim.context": "project_context (compact brief)",
     "sim.vault": "secret_exec ([REDACTED])",
     "vault.eyebrow": "SECRETS VAULT · AES-GCM 256",
     "vault.h2": "Agents use your keys without seeing them",
@@ -78,21 +71,20 @@ const i18n = {
     "g4.d": "14-week activity heatmap, average cycle time, subtask completion rate and live MCP call log.",
     "guide.eyebrow": "MCP SETUP GUIDES",
     "guide.h2": "Connect any AI client in 10 seconds",
-    "cl.eyebrow": "RELEASE · v4.2.0",
-    "cl.h2": "What's new in ContextKey 4.2",
-    "cl.1.t": "Agent Rules Studio",
-    "cl.1.d": "4 behavior presets, 5-step sliders (<code>1/5…5/5</code>), manual system prompt editor, file preview, and 1-click backup rollback.",
-    "cl.2.t": "Split token counters &amp; duplicate detector",
-    "cl.2.d": "Separate counters for <code>MCP v2</code>, <code>Style</code>, and <code>Other</code>, independent block removal, and a <code>Duplicates style</code> warning.",
-    "cl.3.t": "Graph View 2.0 &amp; About Me",
-    "cl.3.d": "Live 60fps physics like Obsidian, project &amp; personal hubs, writing style profile, AI memory language selector, and Touch ID for the Vault.",
+    "cl.eyebrow": "RELEASE · v4.3.0",
+    "cl.h2": "What's new in ContextKey 4.3",
+    "cl.1.t": "Vault &amp; E2EE Hardening",
+    "cl.1.d": "Atomic <code>0600</code> file permissions, PBKDF2-HMAC-SHA256 (600k iterations, 12+ char passwords) for E2EE sync v2, and stricter <code>secret_exec</code> / <code>secret_export_env</code> repo scoping.",
+    "cl.2.t": "MCP v3 Parity &amp; Smarter Errors",
+    "cl.2.d": "Fixed false-positive secret detection, Cursor <code>alwaysApply: true</code> frontmatter, unified <code>AGENTS.md</code> markers, and clear argument/permission errors across macOS &amp; Desktop.",
+    "cl.3.t": "Safer Onboarding &amp; Native Polish",
+    "cl.3.d": "Zero silent wizard failures, unified default permissions, native PIN modal &amp; confirmation dialogs on Desktop, and improved Touch ID + clipboard safety on macOS.",
     "cl.4.t": "Path protection &amp; Safe Mode",
-    "cl.4.d": "<code>workingDirectory</code> never hijacks nested Git repositories, and any agent can be switched to <code>Safe Mode (Read-Only)</code>.",
+    "cl.4.d": "<code>workingDirectory</code> never hijacks nested Git repositories, and Safe Mode restores fail-closed read-only access when no prior profile backup exists.",
     "price.eyebrow": "PRICING",
-    "price.h2": "Early Access — all Pro features free",
-    "bill.yearly": "Early Access",
-    "bill.monthly": "Post-EA Monthly",
-    "bill.lifetime": "Post-EA Lifetime",
+    "price.h2": "Early Access — Free while we polish v4.3+",
+    "bill.early": "Early Access",
+    "bill.lifetime": "Planned Lifetime",
     "price.forever": "forever",
     "price.freeDesc": "Complete local memory and task board for 1–2 agents.",
     "pf1": "Unlimited memory entries &amp; edit history",
@@ -117,19 +109,14 @@ const i18n = {
     "nav.arch": "Архитектура",
     "nav.vault": "Безопасность",
     "nav.pricing": "Тарифы",
+    "nav.trust": "SHA-256",
     "nav.get": "Установить",
     "hero.meta": "macOS 13+ · Windows 10/11 · Linux · 100% локально, без облака",
     "hero.h1": "ИИ-агент помнит весь проект и пользуется ключами — но никогда их не видит.",
-    "cmp.eyebrow": "СРАВНЕНИЕ",
-    "cmp.h2": "ContextKey и альтернативы",
-    "cmp.r1": "Local-first",
-    "cmp.r2": "Кросс-агентный MCP",
-    "cmp.r3": "Zero-leak секреты",
-    "cmp.r4": "Синхронизация правил репо",
-    "cmp.r5": "Фикс. цена / бесплатно",
-    "unsigned.t": "Почему без подписи? (Open-Source и 0 ₽ Early Access)",
-    "unsigned.d": "ContextKey — open-source и бесплатен на время Early Access, поэтому сертификаты подписи Apple/Microsoft мы пока не покупаем. Проверьте сами: сверьте SHA-256 из релиза с <code>shasum -a 256 ContextKey-4.2.0.dmg</code>; ставьте через <code>brew install --cask --no-quarantine ContextKey/tap/contextkey</code>; или проверьте файлы на VirusTotal.",
-    "hero.lead": "Zero-leak сейф ключей и Control Plane для ИИ-агентов. 100% локально, без облака: AES-GCM сейф с <code>[REDACTED]</code>-запуском, единые правила для 21+ клиентов и сжатые паспорта проектов в одном MCP-сервере.",
+    "hero.gatekeeper": "macOS Gatekeeper / Homebrew (неподписанный Early Access)",
+    "unsigned.t": "Почему без подписи? (Закрытый код, Early Access)",
+    "unsigned.d": "ContextKey — локальное инди-приложение с закрытым кодом, без облака и телеметрии. В Early Access оно бесплатно, а сертификаты подписи Apple/Microsoft появятся с первых доходов. Перед запуском сверьте SHA-256 из релиза: <code>shasum -a 256 ContextKey-4.3.0.dmg</code> и проверьте файлы на VirusTotal. Важно: маскирование <code>secret_exec</code> защищает от <em>случайной</em> утечки в вывод и чат LLM, но не от намеренной эксфильтрации произвольной командой.",
+    "hero.lead": "Локальный сейф ключей и Control Plane для ИИ-агентов. 100% локально, без облака: AES-GCM сейф с маскированием <code>[REDACTED]</code>, единые правила для 21+ MCP-клиентов и компактные паспорта проектов.",
     "hero.copy": "Копировать",
     "hero.earlyAccess": "Early Access — бесплатно ($0)",
     "shot.overview": "Обзор и графики",
@@ -144,8 +131,8 @@ const i18n = {
     "arch.eyebrow": "ПОЧЕМУ ЭТО БЫСТРЕЕ",
     "arch.h2": "Агент понимает проект за 1 вызов, а не за 20 файлов",
     "arch.p": "Вместо того чтобы каждый новый чат сканировал весь репозиторий, ContextKey отдаёт сжатый структурированный паспорт через <code>project_context</code>.",
-    "sim.without": "Обычный чат (~14 200 tok)",
-    "sim.context": "project_context (~340 tok)",
+    "sim.without": "Обычный чат (полный скан репо)",
+    "sim.context": "project_context (краткий паспорт)",
     "sim.vault": "secret_exec ([REDACTED])",
     "vault.eyebrow": "СЕЙФ КЛЮЧЕЙ · AES-GCM 256",
     "vault.h2": "Агенты используют ключи, но не видят их",
@@ -167,21 +154,20 @@ const i18n = {
     "g4.d": "Тепловая карта активности за 14 недель, среднее время цикла задач, процент подзадач и живой лог каждого вызова.",
     "guide.eyebrow": "ИНСТРУКЦИИ MCP",
     "guide.h2": "Подключение любого ИИ-клиента за 10 секунд",
-    "cl.eyebrow": "РЕЛИЗ · v4.2.0",
-    "cl.h2": "Что нового в ContextKey 4.2",
-    "cl.1.t": "Правила агентов (Studio)",
-    "cl.1.d": "4 пресета поведения, 5-шаговые ползунки (<code>1/5…5/5</code>), ручной редактор системного промпта, предпросмотр файла и откат бэкапа в 1 клик.",
-    "cl.2.t": "Раздельные токены и детектор дублей",
-    "cl.2.d": "Отдельные счётчики <code>MCP v2</code>, <code>Style</code> и <code>Другое</code>, раздельное удаление блоков и предупреждение <code>Дублирует стиль</code>.",
-    "cl.3.t": "Graph View 2.0 &amp; «Обо мне»",
-    "cl.3.d": "Живая 60fps физика как в Obsidian, хабы проектов и «Личного», профиль стиля речи, выбор языка памяти ИИ и Touch ID для Сейфа.",
+    "cl.eyebrow": "РЕЛИЗ · v4.3.0",
+    "cl.h2": "Что нового в ContextKey 4.3",
+    "cl.1.t": "Усиление Сейфа и E2EE",
+    "cl.1.d": "Атомарные права <code>0600</code>, PBKDF2-HMAC-SHA256 (600 000 итераций, пароль от 12 символов) для E2EE sync v2 и жёсткая привязка <code>secret_exec</code> / <code>secret_export_env</code> к проекту.",
+    "cl.2.t": "Паритет MCP v3 и понятные ошибки",
+    "cl.2.d": "Убраны ложные срабатывания детектора секретов, починен <code>alwaysApply: true</code> для Cursor, единый маркер <code>AGENTS.md</code> и внятные ошибки параметров/прав.",
+    "cl.3.t": "Безопасный онбординг и нативность",
+    "cl.3.d": "Никаких тихих ошибок в мастере, единые права по умолчанию, модалка PIN и диалоги подтверждения на Desktop, улучшенный Touch ID и безопасный буфер обмена на macOS.",
     "cl.4.t": "Защита путей и Safe Mode",
-    "cl.4.d": "<code>workingDirectory</code> не перехватывает вложенные Git-репозитории, а любого агента можно перевести в режим <code>Safe Mode (Read-Only)</code>.",
+    "cl.4.d": "<code>workingDirectory</code> не перехватывает вложенные Git-репозитории, а Safe Mode восстанавливает только read-only при отсутствии бэкапа прав.",
     "price.eyebrow": "ТАРИФЫ",
-    "price.h2": "Early Access — все функции Pro бесплатно",
-    "bill.yearly": "Early Access",
-    "bill.monthly": "Позже / мес",
-    "bill.lifetime": "Позже / навсегда",
+    "price.h2": "Early Access — бесплатно в v4.3+",
+    "bill.early": "Early Access",
+    "bill.lifetime": "Планируемый Lifetime",
     "price.forever": "навсегда",
     "price.freeDesc": "Полная локальная база и задачи для работы с 1–2 агентами.",
     "pf1": "Безлимит записей памяти и история версий",
@@ -208,11 +194,13 @@ const legal = {
     privacy: {
       title: "Политика приватности",
       html: `<p>ContextKey работает полностью локально (<strong>local-first</strong>).</p>
-             <p>Приложение и <code>contextkey-mcp</code> не отправляют телеметрию или ваши данные на сервер. База, задачи и зашифрованные ключи (AES-GCM 256) хранятся в <code>~/Library/Application Support/ContextKey/</code> с правами <code>0600</code>.</p>`
+             <p>Приложение и <code>contextkey-mcp</code> не отправляют телеметрию или ваши данные на сервер. База и зашифрованные ключи (AES-GCM 256) хранятся с правами <code>0600</code> локально:</p>
+             <ul><li>macOS: <code>~/Library/Application Support/ContextKey/</code></li><li>Windows: <code>%LOCALAPPDATA%\\ContextKey\\</code></li><li>Linux: <code>~/.local/share/ContextKey/</code></li></ul>`
     },
     eula: {
-      title: "Оферта / EULA",
-      html: `<p>1. Вы получаете персональную неисключительную лицензию на использование ContextKey на своих устройствах (macOS, Windows, Linux).</p>
+      title: "Лицензионное соглашение (EULA)",
+      html: `<p>Copyright © 2026 Osman Nuri Muspaev. All rights reserved. Проприетарное ПО (не MIT).</p>
+             <p>1. Вы получаете персональную неисключительную лицензию на использование ContextKey на своих устройствах (macOS, Windows, Linux).</p>
              <p>2. Возврат средств возможен в течение 14 дней с момента покупки по обращению в поддержку (ключ при этом отзывается).</p>
              <p>3. Данные и бэкапы принадлежат только вам.</p>`
     }
@@ -221,19 +209,22 @@ const legal = {
     privacy: {
       title: "Privacy Policy",
       html: `<p>ContextKey is <strong>100% local-first</strong>.</p>
-             <p>No telemetry or cloud tracking. Your data and AES-GCM encrypted secrets live in <code>~/Library/Application Support/ContextKey/</code> (mode <code>0600</code>).</p>`
+             <p>No telemetry or cloud tracking. Your data and AES-GCM encrypted secrets live locally (mode <code>0600</code> on Unix):</p>
+             <ul><li>macOS: <code>~/Library/Application Support/ContextKey/</code></li><li>Windows: <code>%LOCALAPPDATA%\\ContextKey\\</code></li><li>Linux: <code>~/.local/share/ContextKey/</code></li></ul>`
     },
     eula: {
       title: "Terms / EULA",
-      html: `<p>1. Personal, non-exclusive license to run ContextKey on Macs you own or control.</p>
-             <p>2. Refunds are available within 14 days of purchase.</p>`
+      html: `<p>Copyright © 2026 Osman Nuri Muspaev. All rights reserved. Proprietary software (not MIT).</p>
+             <p>1. Personal, non-exclusive license to run ContextKey on devices you own or control (macOS, Windows, and Linux).</p>
+             <p>2. Refunds are available within 14 days of purchase.</p>
+             <p>3. Your data and backups remain yours.</p>`
     }
   }
 };
 
 let lang = localStorage.getItem("ck_lang") || "en";
 let currentShot = "overview";
-let currentPlan = "yearly";
+let currentPlan = "early";
 let currentSim = "without";
 let currentGuide = "cursor";
 
@@ -246,13 +237,13 @@ function detectOS() {
 
 let currentOS = detectOS();
 let releaseState = {
-  tag: "v4.2.0",
+  tag: "v4.3.0",
   releasesUrl: "https://github.com/ContextKey/ContextKey/releases/latest",
-  macosDmg: "https://github.com/ContextKey/ContextKey/releases/download/v4.2.0/ContextKey-4.2.0.dmg",
-  winExe: "https://github.com/ContextKey/ContextKey/releases/download/v4.2.0/ContextKey_4.2.0_x64-setup.exe",
-  winMsi: "https://github.com/ContextKey/ContextKey/releases/download/v4.2.0/ContextKey_4.2.0_x64_en-US.msi",
-  linuxAppImage: null,
-  linuxDeb: null
+  macosDmg: "https://github.com/ContextKey/ContextKey/releases/download/v4.3.0/ContextKey-4.3.0.dmg",
+  winExe: "https://github.com/ContextKey/ContextKey/releases/download/v4.3.0/ContextKey_4.3.0_x64-setup.exe",
+  winMsi: "https://github.com/ContextKey/ContextKey/releases/download/v4.3.0/ContextKey_4.3.0_x64_en-US.msi",
+  linuxAppImage: "https://github.com/ContextKey/ContextKey/releases/download/v4.3.0/ContextKey_4.3.0_amd64.AppImage",
+  linuxDeb: "https://github.com/ContextKey/ContextKey/releases/download/v4.3.0/ContextKey_4.3.0_amd64.deb"
 };
 
 function renderInstallOS() {
@@ -347,28 +338,28 @@ const simModes = {
       ru: "Обычный чат без ContextKey"
     },
     tokens: {
-      en: "~14 200 tokens",
-      ru: "~14 200 токенов"
+      en: "Multiple file reads",
+      ru: "Много лишних чтений"
     },
     bad: true,
     code: {
-      en: `1. Scans README.md, package.json, Cargo.toml, project.yml (~6 400 tok)\n2. Lists directory tree & reads unrelated files (~5 900 tok)\n3. Still has NO idea about open tasks, blockers, or handoffs (~1 900 tok)\n4. Repeats the entire scan on every single new chat window`,
-      ru: `1. Сканирует README.md, package.json, Cargo.toml, project.yml (~6 400 tok)\n2. Читает дерево каталогов и лишние файлы (~5 900 tok)\n3. Всё равно НЕ знает об открытых задачах и блокерах (~1 900 tok)\n4. Повторяет сканирование в каждом новом окне чата`
+      en: `1. Scans README.md, package.json, Cargo.toml, project.yml\n2. Lists directory tree & reads unrelated files\n3. Still has NO idea about open tasks, blockers, or handoffs\n4. Repeats the entire scan on every single new chat window`,
+      ru: `1. Сканирует README.md, package.json, Cargo.toml, project.yml\n2. Читает дерево каталогов и лишние файлы\n3. Всё равно НЕ знает об открытых задачах и блокерах\n4. Повторяет сканирование в каждом новом окне чата`
     }
   },
   context: {
     label: {
-      en: 'project_context("ContextKey", maxChars: 1500)',
-      ru: 'project_context("ContextKey", maxChars: 1500)'
+      en: 'project_context("ContextKey", maxChars: 1400)',
+      ru: 'project_context("ContextKey", maxChars: 1400)'
     },
     tokens: {
-      en: "~340 tokens (−97%)",
-      ru: "~340 токенов (−97%)"
+      en: "1 bounded MCP call",
+      ru: "1 ограниченный вызов MCP"
     },
     bad: false,
     code: {
-      en: `# Project: ContextKey\nWriteLang: en\nRepo:  ~/Projects/ContextKey\nStack: Swift 5.10, SwiftUI, Rust/Tauri, MCP stdio\nBuild: xcodegen generate && xcodebuild build\nTest:  Scripts/verify_cli.py (74/74)\nTasks: [inProgress] v1.3 Token Profiler (2/4)\nRules: Use task_comment_add; never store raw secrets`,
-      ru: `# Project: ContextKey\nWriteLang: ru\nRepo:  ~/Проекты/ContextKey\nStack: Swift 5.10, SwiftUI, Rust/Tauri, MCP stdio\nBuild: xcodegen generate && xcodebuild build\nTest:  Scripts/verify_cli.py (74/74)\nTasks: [inProgress] v1.3 Token Profiler (2/4)\nRules: Use task_comment_add; never store raw secrets`
+      en: `# Project: ContextKey\nWriteLang: en\nRepo:  ~/Projects/ContextKey\nStack: Swift 5.10, SwiftUI, Rust/Tauri, MCP stdio\nBuild: cargo test --workspace && npm run build\nTasks: [inProgress] v4.3.0 Security & MCP Parity\nRules: Use task_update on completion; never store raw secrets`,
+      ru: `# Project: ContextKey\nWriteLang: ru\nRepo:  ~/Проекты/ContextKey\nStack: Swift 5.10, SwiftUI, Rust/Tauri, MCP stdio\nBuild: cargo test --workspace && npm run build\nTasks: [inProgress] v4.3.0 Security & MCP Parity\nRules: Обновляйте task_update при завершении; не храните секреты в памяти`
     }
   },
   vault: {
@@ -482,11 +473,11 @@ function setShot(key) {
 }
 
 function setPlan(plan) {
-  currentPlan = plan;
-  const p = plans[lang][plan] || plans[lang].yearly;
-  document.getElementById("proPrice").textContent = "$0";
+  currentPlan = plans[lang][plan] ? plan : "early";
+  const p = plans[lang][currentPlan];
+  document.getElementById("proPrice").textContent = p.price;
   document.getElementById("proPeriod").textContent = p.period;
-  document.querySelectorAll(".seg[data-plan]").forEach((b) => b.classList.toggle("active", b.dataset.plan === plan));
+  document.querySelectorAll(".seg[data-plan]").forEach((b) => b.classList.toggle("active", b.dataset.plan === currentPlan));
 }
 
 document.getElementById("langBtn").addEventListener("click", () => setLang(lang === "ru" ? "en" : "ru"));
@@ -536,10 +527,23 @@ document.getElementById("modalClose").addEventListener("click", () => { overlay.
 overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.hidden = true; });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") overlay.hidden = true; });
 
-// Reveal
+// Reveal (also unlock any section already above the viewport after anchor jumps)
+const revealEls = Array.from(document.querySelectorAll(".reveal"));
+const revealPassed = () => {
+  const limit = window.innerHeight + 80;
+  revealEls.forEach((el) => {
+    if (el.getBoundingClientRect().top <= limit) el.classList.add("visible");
+  });
+};
 const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
-}, { threshold: 0.1 });
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  entries.forEach((e) => {
+    if (e.isIntersecting) e.target.classList.add("visible");
+  });
+  revealPassed();
+}, { threshold: 0.05 });
+revealEls.forEach((el) => io.observe(el));
+window.addEventListener("hashchange", () => setTimeout(revealPassed, 50));
+window.addEventListener("scroll", revealPassed, { passive: true });
+revealPassed();
 
 setLang(lang);

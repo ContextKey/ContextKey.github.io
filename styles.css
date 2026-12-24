@@ -293,6 +293,7 @@ code, pre, kbd { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
 
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.55s ease, transform 0.55s ease; }
 .reveal.visible { opacity: 1; transform: none; }
+#why-unsigned code { white-space: nowrap; }
 
 @media (max-width: 860px) {
   .topnav { display: none; }
