@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ContextKey — Память, задачи и сейф ключей для ИИ-агентов</title>
-  <meta name="description" content="Локальное приложение для macOS, Windows и Linux и MCP-сервер: общая память, задачи, паспорта проектов, правила агентов и зашифрованный сейф API-ключей." />
+  <title>ContextKey — Zero-Leak Secrets Vault & Cross-Agent Control Plane</title>
+  <meta name="description" content="100% local, no-cloud desktop app and MCP server for macOS, Windows, and Linux: zero-leak AES-GCM secrets vault, cross-agent rules, project passports, and tasks." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ContextKey — Shared context & encrypted vault for AI agents" />
-  <meta property="og:description" content="Local-first desktop app & MCP server for macOS, Windows, and Linux: project passports, Kanban tasks, Graph View, and AES-GCM encrypted API keys." />
+  <meta property="og:title" content="ContextKey — Zero-Leak Secrets Vault & Cross-Agent Control Plane" />
+  <meta property="og:description" content="100% local-first desktop app & MCP server for macOS, Windows, and Linux: AES-GCM encrypted API keys with [REDACTED] execution, cross-agent rules, and structured project handoffs." />
   <meta property="og:image" content="https://contextkey.github.io/assets/shots/overview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ContextKey — Memory, Tasks & Vault for AI Agents" />
+  <meta name="twitter:title" content="ContextKey — Zero-Leak Vault & Control Plane for AI Agents" />
   <meta name="twitter:image" content="https://contextkey.github.io/assets/shots/overview.png" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="styles.css" />
@@ -23,17 +23,17 @@
       <a href="#top" class="logo">
         <img src="assets/icon.png" alt="ContextKey" />
         <span>ContextKey</span>
-        <kbd id="versionBadge">2.1.2</kbd>
+        <kbd id="versionBadge">4.2.0</kbd>
       </a>
       <nav class="topnav">
-        <a href="#showcase" data-i18n="nav.app">Интерфейс</a>
-        <a href="#architecture" data-i18n="nav.arch">Архитектура</a>
-        <a href="#vault" data-i18n="nav.vault">Безопасность</a>
-        <a href="#pricing" data-i18n="nav.pricing">Тарифы</a>
+        <a href="#showcase" data-i18n="nav.app">Interface</a>
+        <a href="#architecture" data-i18n="nav.arch">Architecture</a>
+        <a href="#vault" data-i18n="nav.vault">Security</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
       </nav>
       <div class="top-actions">
-        <button id="langBtn" class="lang-btn" type="button">EN</button>
-        <a href="#install" class="btn-solid" data-i18n="nav.get">Установить</a>
+        <button id="langBtn" class="lang-btn" type="button">RU</button>
+        <a href="#install" class="btn-solid" data-i18n="nav.get">Install</a>
       </div>
     </div>
   </header>
@@ -43,13 +43,13 @@
     <section class="hero container">
       <div class="hero-meta">
         <span class="meta-dot"></span>
-        <span data-i18n="hero.meta">macOS 13+ · Windows 10/11 · Linux · Local-first</span>
+        <span data-i18n="hero.meta">macOS 13+ · Windows 10/11 · Linux · 100% local, no cloud</span>
       </div>
       <h1 class="hero-h1" data-i18n="hero.h1">
-        Общий контекст и сейф<br />для ваших ИИ-агентов.
+        Your AI agent remembers every project and uses your keys — without ever seeing them.
       </h1>
       <p class="hero-lead" data-i18n="hero.lead">
-        Одно локальное приложение и MCP-сервер: сжатые паспорта проектов, канбан-доска задач и зашифрованные API-ключи, которые агенты используют в коде, не видя их в чате.
+        Zero-leak secrets vault &amp; cross-agent control plane. 100% local, no cloud: AES-GCM secrets with <code>[REDACTED]</code> execution, unified rules across 21+ clients, and compact project handoffs in one MCP server.
       </p>
 
       <div id="install" class="install-bar">
@@ -62,38 +62,38 @@
         <div id="brewRow" class="cmd-row">
           <span class="cmd-prompt">$</span>
           <code id="brewCmd">brew install --cask --no-quarantine ContextKey/tap/contextkey</code>
-          <button id="copyBrew" type="button" class="cmd-copy" data-i18n="hero.copy">Копировать</button>
+          <button id="copyBrew" type="button" class="cmd-copy" data-i18n="hero.copy">Copy</button>
         </div>
 
         <div class="install-links">
-          <a id="primaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v2.1.2/ContextKey-2.1.2.dmg" class="btn-solid btn-lg">Скачать для macOS (.dmg)</a>
-          <a id="secondaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v2.1.2/ContextKey_2.1.2_x64_en-US.msi" class="btn-outline btn-lg" hidden>.msi</a>
-          <a href="#pricing" class="btn-outline btn-lg" data-i18n="hero.trial">14 дней Pro бесплатно</a>
+          <a id="primaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v4.2.0/ContextKey-4.2.0.dmg" class="btn-solid btn-lg">Download for macOS (.dmg)</a>
+          <a id="secondaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v4.2.0/ContextKey_4.2.0_x64_en-US.msi" class="btn-outline btn-lg" hidden>.msi installer</a>
+          <a href="#pricing" class="btn-outline btn-lg" data-i18n="hero.earlyAccess">Early Access — Free ($0)</a>
         </div>
 
-        <p id="installHint" class="install-hint">Для установки из .dmg выполните один раз: <code>xattr -dr com.apple.quarantine /Applications/ContextKey.app</code></p>
-        <a id="allReleasesLink" href="https://github.com/ContextKey/ContextKey/releases/latest" target="_blank" rel="noopener" class="all-releases-link">Все файлы релиза v2.1.2 на GitHub →</a>
+        <p id="installHint" class="install-hint">After installing .dmg, run once: <code>xattr -dr com.apple.quarantine /Applications/ContextKey.app</code></p>
+        <a id="allReleasesLink" href="https://github.com/ContextKey/ContextKey/releases/latest" target="_blank" rel="noopener" class="all-releases-link">All v4.2.0 release files on GitHub →</a>
       </div>
     </section>
 
     <!-- REAL APP SHOWCASE -->
     <section id="showcase" class="showcase container reveal">
       <div class="showcase-tabs" role="tablist">
-        <button class="sc-tab active" data-shot="overview" data-i18n="shot.overview">Обзор и графики</button>
-        <button class="sc-tab" data-shot="agent_rules" data-i18n="shot.agent_rules">Правила агентов</button>
-        <button class="sc-tab" data-shot="map" data-i18n="shot.map">Граф связей</button>
-        <button class="sc-tab" data-shot="tasks" data-i18n="shot.tasks">Канбан задач</button>
-        <button class="sc-tab" data-shot="projects" data-i18n="shot.projects">Паспорта проектов</button>
-        <button class="sc-tab" data-shot="analytics" data-i18n="shot.analytics">Статистика</button>
-        <button class="sc-tab" data-shot="connections" data-i18n="shot.connections">Живой лог MCP</button>
-        <button class="sc-tab" data-shot="vault" data-i18n="shot.vault">Сейф ключей</button>
+        <button class="sc-tab active" data-shot="overview" data-i18n="shot.overview">Overview &amp; charts</button>
+        <button class="sc-tab" data-shot="agent_rules" data-i18n="shot.agent_rules">Agent Rules</button>
+        <button class="sc-tab" data-shot="map" data-i18n="shot.map">Graph View</button>
+        <button class="sc-tab" data-shot="tasks" data-i18n="shot.tasks">Task board</button>
+        <button class="sc-tab" data-shot="projects" data-i18n="shot.projects">Project passports</button>
+        <button class="sc-tab" data-shot="analytics" data-i18n="shot.analytics">Analytics</button>
+        <button class="sc-tab" data-shot="connections" data-i18n="shot.connections">Live MCP log</button>
+        <button class="sc-tab" data-shot="vault" data-i18n="shot.vault">Secrets Vault</button>
       </div>
 
       <div class="window-frame">
         <div class="window-chrome">
           <div class="dots"><i></i><i></i><i></i></div>
-          <span class="window-title" id="shotCaption" data-i18n="cap.overview">ContextKey — Обзор рабочего пространства</span>
-          <span class="window-badge">SwiftUI · Native</span>
+          <span class="window-title" id="shotCaption">ContextKey — Workspace Overview</span>
+          <span class="window-badge">macOS · Windows · Linux</span>
         </div>
         <div class="window-viewport">
           <img id="shotImg" src="assets/shots/overview.png" alt="ContextKey Screenshot" />
@@ -104,7 +104,7 @@
     <!-- PROVIDERS MARQUEE -->
     <section class="marquee-section reveal">
       <div class="container">
-        <p class="eyebrow" data-i18n="prov.eyebrow">АВТОПОДКЛЮЧЕНИЕ В 1 КЛИК</p>
+        <p class="eyebrow" data-i18n="prov.eyebrow">1-CLICK AUTO SETUP</p>
       </div>
       <div class="marquee-track">
         <div class="marquee-group">
@@ -130,20 +130,20 @@
     <section id="architecture" class="container section-pad reveal">
       <div class="split-header">
         <div>
-          <p class="eyebrow" data-i18n="arch.eyebrow">ПОЧЕМУ ЭТО БЫСТРЕЕ</p>
-          <h2 class="h2" data-i18n="arch.h2">Агент понимает проект за 1 вызов, а не за 20 файлов</h2>
+          <p class="eyebrow" data-i18n="arch.eyebrow">WHY IT IS FASTER</p>
+          <h2 class="h2" data-i18n="arch.h2">Your agent knows the project in 1 call instead of 20 files</h2>
         </div>
-        <p class="muted-p" data-i18n="arch.p">Вместо того чтобы каждый новый чат сканировал весь репозиторий, ContextKey отдаёт сжатый структурированный паспорт через <code>project_context</code>.</p>
+        <p class="muted-p" data-i18n="arch.p">Instead of scanning the whole repository on every new chat, ContextKey serves a compact structured brief via <code>project_context</code>.</p>
       </div>
 
       <div class="seg-switch" id="simTabs" role="tablist" style="margin-bottom:14px;flex-wrap:wrap">
-        <button class="seg active" data-sim="without">Обычный чат (~14 200 tok)</button>
-        <button class="seg" data-sim="context">project_context (~340 tok)</button>
-        <button class="seg" data-sim="vault">secret_exec ([REDACTED])</button>
+        <button class="seg active" data-sim="without" data-i18n="sim.without">Regular chat (~14 200 tok)</button>
+        <button class="seg" data-sim="context" data-i18n="sim.context">project_context (~340 tok)</button>
+        <button class="seg" data-sim="vault" data-i18n="sim.vault">secret_exec ([REDACTED])</button>
       </div>
       <div class="panel panel-accent spotlight" id="simOutput">
         <div class="panel-top">
-          <span class="tag-accent" id="simLabel">Обычный чат без ContextKey</span>
+          <span class="tag-accent" id="simLabel">Regular chat without ContextKey</span>
           <span class="num-bad" id="simTokens">~14 200 tokens</span>
         </div>
         <pre class="code-preview"><code id="simCode">1. Scans README.md, package.json, Cargo.toml, project.yml (~6 400 tok)
@@ -157,24 +157,24 @@
     <section id="vault" class="container section-pad reveal">
       <div class="vault-box spotlight">
         <div class="vault-info">
-          <p class="eyebrow" data-i18n="vault.eyebrow">СЕЙФ КЛЮЧЕЙ · AES-GCM 256</p>
-          <h2 class="h2" data-i18n="vault.h2">Агенты используют ключи, но не видят их</h2>
-          <p class="muted-p" data-i18n="vault.p">Обычный MCP-сервер отдал бы токен в текст ответа — и он сразу улетел бы в историю LLM. ContextKey работает иначе: секреты расшифровываются только локально в момент записи <code>.env</code> или запуска команды.</p>
+          <p class="eyebrow" data-i18n="vault.eyebrow">SECRETS VAULT · AES-GCM 256</p>
+          <h2 class="h2" data-i18n="vault.h2">Agents use your keys without seeing them</h2>
+          <p class="muted-p" data-i18n="vault.p">A regular MCP server would print tokens straight into the LLM context. ContextKey decrypts keys only locally when writing <code>.env</code> or running a command.</p>
           <div class="vault-tools">
-            <div class="vt-item"><code>secret_list</code> <span data-i18n="vt.1">только имена и маска sk-••••9f2a</span></div>
-            <div class="vt-item"><code>secret_export_env</code> <span data-i18n="vt.2">пишет в .env (0600) + проверка .gitignore</span></div>
-            <div class="vt-item"><code>secret_exec</code> <span data-i18n="vt.3">запуск с env и заменой совпадений на [REDACTED]</span></div>
+            <div class="vt-item"><code>secret_list</code> <span data-i18n="vt.1">names and masked hints only (sk-••••9f2a)</span></div>
+            <div class="vt-item"><code>secret_export_env</code> <span data-i18n="vt.2">writes .env (0600) + .gitignore check</span></div>
+            <div class="vt-item"><code>secret_exec</code> <span data-i18n="vt.3">runs command with env and replaces leaks with [REDACTED]</span></div>
           </div>
         </div>
         <div class="vault-diagram" aria-hidden="true">
           <svg viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="16" y="20" width="140" height="58" rx="10" stroke="rgba(255,255,255,0.16)" fill="#12131a"/>
-            <text x="32" y="45" fill="#eaecef" font-size="12" font-weight="600">Vault (AES-GCM)</text>
+            <text x="32" y="45" fill="#eaecef" font-size="12" font-weight="600" data-i18n="svg.vault">Vault (AES-GCM)</text>
             <text x="32" y="64" fill="#33b86b" font-size="11" font-family="monospace">sk-••••9f2a</text>
 
             <rect x="204" y="20" width="140" height="58" rx="10" stroke="rgba(255,255,255,0.16)" fill="#12131a"/>
-            <text x="220" y="45" fill="#eaecef" font-size="12" font-weight="600">LLM Chat</text>
-            <text x="220" y="64" fill="#ef4444" font-size="11" font-family="monospace">✕ zero raw keys</text>
+            <text x="220" y="45" fill="#eaecef" font-size="12" font-weight="600" data-i18n="svg.llm">LLM Chat</text>
+            <text x="220" y="64" fill="#ef4444" font-size="11" font-family="monospace" data-i18n="svg.zeroKeys">✕ zero raw keys</text>
 
             <path d="M156 49 L204 49" stroke="#ef4444" stroke-dasharray="4 4" stroke-width="1.5"/>
 
@@ -183,7 +183,7 @@
             <text x="32" y="194" fill="#9aa0b4" font-size="11" font-family="monospace">secret_export_env</text>
 
             <rect x="204" y="148" width="140" height="64" rx="10" stroke="#33b86b" fill="#12131a"/>
-            <text x="220" y="174" fill="#eaecef" font-size="12" font-weight="600">Shell Process</text>
+            <text x="220" y="174" fill="#eaecef" font-size="12" font-weight="600" data-i18n="svg.shell">Shell Process</text>
             <text x="220" y="194" fill="#33b86b" font-size="11" font-family="monospace">[REDACTED]</text>
 
             <path d="M86 78 L86 148" stroke="#5e6ad2" stroke-width="1.5"/>
@@ -197,20 +197,20 @@
     <section class="container section-pad reveal">
       <div class="hairline-grid">
         <div class="hg-cell spotlight">
-          <h3 data-i18n="g1.t">21 MCP-инструмент</h3>
-          <p data-i18n="g1.d">Память, предложения, задачи, паспорта проектов и ключи. Единый JSON-store с атомарной записью и POSIX-локом <code>flock</code>.</p>
+          <h3 data-i18n="g1.t">23 MCP tools</h3>
+          <p data-i18n="g1.d">Memory, suggestions, tasks, project passports and secrets. Single JSON store with atomic writes and POSIX <code>flock</code>.</p>
         </div>
         <div class="hg-cell spotlight">
-          <h3 data-i18n="g2.t">Бесшовное обновление</h3>
-          <p data-i18n="g2.d">При обновлении приложения запущенный <code>contextkey-mcp</code> сам подменяет образ в памяти через <code>execv</code> без обрыва чата.</p>
+          <h3 data-i18n="g2.t">Seamless updates</h3>
+          <p data-i18n="g2.d">When the app updates, running <code>contextkey-mcp</code> hot-swaps itself via <code>execv</code> without breaking active chats.</p>
         </div>
         <div class="hg-cell spotlight">
-          <h3 data-i18n="g3.t">Правила для агентов</h3>
-          <p data-i18n="g3.d">В 1 клик прописывает инструкции в <code>GEMINI.md</code>, <code>CLAUDE.md</code>, <code>AGENTS.md</code> и <code>.cursor/rules</code>, чтобы агенты сами вели задачи.</p>
+          <h3 data-i18n="g3.t">Agent rules</h3>
+          <p data-i18n="g3.d">1-click installs instructions into <code>GEMINI.md</code>, <code>CLAUDE.md</code>, <code>AGENTS.md</code> and <code>.cursor/rules</code>.</p>
         </div>
         <div class="hg-cell spotlight">
-          <h3 data-i18n="g4.t">Аналитика и Heatmap</h3>
-          <p data-i18n="g4.d">Тепловая карта активности за 14 недель, среднее время цикла задач, процент подзадач и живой лог каждого вызова.</p>
+          <h3 data-i18n="g4.t">Analytics &amp; Heatmap</h3>
+          <p data-i18n="g4.d">14-week activity heatmap, average cycle time, subtask completion rate and live MCP call log.</p>
         </div>
       </div>
     </section>
@@ -218,8 +218,8 @@
     <!-- CLIENT GUIDES -->
     <section id="guides" class="container section-pad reveal">
       <div class="vault-box spotlight" style="display:block">
-        <p class="eyebrow">MCP SETUP GUIDES</p>
-        <h2 class="h2" style="margin-bottom:12px">Подключение любого ИИ-клиента за 10 секунд</h2>
+        <p class="eyebrow" data-i18n="guide.eyebrow">MCP SETUP GUIDES</p>
+        <h2 class="h2" style="margin-bottom:12px" data-i18n="guide.h2">Connect any AI client in 10 seconds</h2>
         <div class="seg-switch" id="guideTabs" role="tablist" style="margin-bottom:14px;flex-wrap:wrap">
           <button class="seg active" data-guide="cursor">Cursor</button>
           <button class="seg" data-guide="claude">Claude Code</button>
@@ -228,7 +228,7 @@
           <button class="seg" data-guide="vscode">VS Code</button>
           <button class="seg" data-guide="windsurf">Windsurf</button>
         </div>
-        <p class="muted-p" id="guidePath" style="margin-bottom:8px">Файл: <code>~/.cursor/mcp.json</code></p>
+        <p class="muted-p" id="guidePath" style="margin-bottom:8px">File: <code>~/.cursor/mcp.json</code></p>
         <pre class="code-preview" id="guideSnippet"><code>{
   "mcpServers": {
     "contextkey": {
@@ -243,26 +243,43 @@
     <!-- CHANGELOG -->
     <section id="changelog" class="container section-pad reveal">
       <div class="vault-box spotlight" style="display:block">
-        <p class="eyebrow">CHANGELOG · v2.1.2</p>
-        <h2 class="h2" style="margin-bottom:14px">Что нового в ContextKey 2.1</h2>
+        <p class="eyebrow" data-i18n="cl.eyebrow">RELEASE · v4.2.0</p>
+        <h2 class="h2" style="margin-bottom:14px" data-i18n="cl.h2">What's new in ContextKey 4.2</h2>
         <div class="hairline-grid" style="margin-top:0">
           <div class="hg-cell">
-            <h3>Правила агентов (Studio)</h3>
-            <p>4 пресета поведения, 5-шаговые ползунки (<code>1/5…5/5</code>), ручной редактор системного промпта, предпросмотр файла и откат бэкапа в 1 клик.</p>
+            <h3 data-i18n="cl.1.t">Agent Rules Studio</h3>
+            <p data-i18n="cl.1.d">4 behavior presets, 5-step sliders (<code>1/5…5/5</code>), manual system prompt editor, file preview, and 1-click backup rollback.</p>
           </div>
           <div class="hg-cell">
-            <h3>Раздельные токены и детектор дублей</h3>
-            <p>Отдельные счётчики <code>MCP v2</code>, <code>Style</code> и <code>Другое</code>, раздельное удаление блоков и предупреждение <code>Дублирует стиль</code>.</p>
+            <h3 data-i18n="cl.2.t">Split token counters &amp; duplicate detector</h3>
+            <p data-i18n="cl.2.d">Separate counters for <code>MCP v2</code>, <code>Style</code>, and <code>Other</code>, independent block removal, and a <code>Duplicates style</code> warning.</p>
           </div>
           <div class="hg-cell">
-            <h3>Graph View 2.0 &amp; «Обо мне»</h3>
-            <p>Живая 60fps физика как в Obsidian, хабы проектов и «Личного», профиль стиля речи, выбор языка памяти ИИ и Touch ID для Сейфа.</p>
+            <h3 data-i18n="cl.3.t">Graph View 2.0 &amp; About Me</h3>
+            <p data-i18n="cl.3.d">Live 60fps physics like Obsidian, project &amp; personal hubs, writing style profile, AI memory language selector, and Touch ID for the Vault.</p>
           </div>
           <div class="hg-cell">
-            <h3>Защита путей и Safe Mode</h3>
-            <p><code>workingDirectory</code> не перехватывает вложенные Git-репозитории, а любого агента можно перевести в режим <code>Safe Mode (Read-Only)</code>.</p>
+            <h3 data-i18n="cl.4.t">Path protection &amp; Safe Mode</h3>
+            <p data-i18n="cl.4.d"><code>workingDirectory</code> never hijacks nested Git repositories, and any agent can be switched to <code>Safe Mode (Read-Only)</code>.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section id="compare" class="container section-pad reveal">
+      <p class="eyebrow" data-i18n="cmp.eyebrow">COMPARISON</p>
+      <h2 class="h2" data-i18n="cmp.h2">ContextKey vs. the alternatives</h2>
+      <div style="overflow-x:auto;margin-top:24px"><table style="width:100%;border-collapse:collapse;font-size:14px;text-align:center">
+        <thead><tr><th style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left"></th><th style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">ContextKey</th><th style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">Mem0</th><th style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">Basic Memory</th><th style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">Cursor Rules</th><th style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">dotenvx</th></tr></thead>
+        <tbody><tr><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left" data-i18n="cmp.r1">Local-first</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">✅</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">⚠️ Cloud / OSS self-host</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">✅</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">✅</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">✅</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left" data-i18n="cmp.r2">Cross-agent MCP</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">✅ 21+ clients</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">⚠️ API</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">✅</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">❌ Cursor only</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">❌</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left" data-i18n="cmp.r3">Zero-leak secrets</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">✅ [REDACTED] exec</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">❌</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">❌</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">❌</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">⚠️ Encrypts .env, agent can read</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left" data-i18n="cmp.r4">Repo rules sync</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">✅ GEMINI / CLAUDE / AGENTS / Cursor</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">❌</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">❌</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">⚠️ Cursor only</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">❌</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left" data-i18n="cmp.r5">Flat / free price</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">✅ $0 Early Access</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">⚠️ Usage tiers</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">✅ Free</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">✅ Free with Cursor</td><td style="padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25)">✅ Free CLI</td></tr></tbody></table></div>
+    </section>
+
+    <!-- WHY UNSIGNED -->
+    <section id="why-unsigned" class="container section-pad reveal">
+      <div class="hg-cell" style="padding:28px;border:1px solid rgba(128,128,128,.3);border-radius:12px">
+        <h3 data-i18n="unsigned.t">Why unsigned? (Open-Source &amp; 0 ₽ Early Access)</h3>
+        <p data-i18n="unsigned.d">ContextKey is open-source and free during Early Access, so we don't pay for Apple/Microsoft signing certificates yet. Verify it yourself: compare the SHA-256 in the release notes with <code>shasum -a 256 ContextKey-4.2.0.dmg</code>; install via <code>brew install --cask --no-quarantine ContextKey/tap/contextkey</code>; or check every artifact on VirusTotal.</p>
       </div>
     </section>
 
@@ -270,13 +287,13 @@
     <section id="pricing" class="container section-pad reveal">
       <div class="pricing-head">
         <div>
-          <p class="eyebrow" data-i18n="price.eyebrow">ТАРИФЫ</p>
-          <h2 class="h2" data-i18n="price.h2">14 дней Pro включены сразу</h2>
+          <p class="eyebrow" data-i18n="price.eyebrow">PRICING</p>
+          <h2 class="h2" data-i18n="price.h2">Early Access — all Pro features free</h2>
         </div>
         <div class="seg-switch" role="group">
-          <button class="seg active" data-plan="yearly" data-i18n="bill.yearly">Год (−17%)</button>
-          <button class="seg" data-plan="monthly" data-i18n="bill.monthly">Месяц</button>
-          <button class="seg" data-plan="lifetime" data-i18n="bill.lifetime">Навсегда</button>
+          <button class="seg active" data-plan="yearly" data-i18n="bill.yearly">Early Access</button>
+          <button class="seg" data-plan="monthly" data-i18n="bill.monthly">Post-EA Monthly</button>
+          <button class="seg" data-plan="lifetime" data-i18n="bill.lifetime">Post-EA Lifetime</button>
         </div>
       </div>
 
@@ -284,33 +301,33 @@
         <div class="plan-box spotlight">
           <div class="plan-top">
             <span class="plan-name">Free</span>
-            <span class="plan-price">$0 <small data-i18n="price.forever">навсегда</small></span>
+            <span class="plan-price">$0 <small data-i18n="price.forever">forever</small></span>
           </div>
-          <p class="muted-p" data-i18n="price.freeDesc">Полная локальная база и задачи для работы с 1–2 агентами.</p>
+          <p class="muted-p" data-i18n="price.freeDesc">Complete local memory and task board for 1–2 agents.</p>
           <ul class="plan-ul">
-            <li data-i18n="pf1">Безлимит записей памяти и история версий</li>
-            <li data-i18n="pf2">Канбан-доска задач и паспорта проектов</li>
-            <li data-i18n="pf3">До 2 подключений MCP-клиентов</li>
-            <li data-i18n="pf4">Автобэкапы и экспорт JSON / CSV</li>
+            <li data-i18n="pf1">Unlimited memory entries &amp; edit history</li>
+            <li data-i18n="pf2">Kanban task board &amp; project passports</li>
+            <li data-i18n="pf3">Up to 2 MCP client connections</li>
+            <li data-i18n="pf4">Auto backups &amp; JSON / CSV export</li>
           </ul>
-          <a href="#install" class="btn-outline btn-full" data-i18n="price.downloadFree">Скачать бесплатно</a>
+          <a href="#install" class="btn-outline btn-full" data-i18n="price.downloadFree">Download Free</a>
         </div>
 
         <div class="plan-box plan-pro spotlight">
           <div class="plan-top">
-            <span class="plan-name">ContextKey Pro</span>
-            <span class="plan-price"><span id="proPrice">$10</span> <small id="proPeriod" data-i18n="price.perYear">/ год</small></span>
+            <span class="plan-name">ContextKey Pro · Early Access</span>
+            <span class="plan-price"><span id="proPrice">$0</span> <small id="proPeriod" data-i18n="price.eaPeriod">/ Early Access</small></span>
           </div>
-          <p class="muted-p" data-i18n="price.proDesc">Для тех, кто работает с несколькими проектами и агентами каждый день.</p>
+          <p class="muted-p" data-i18n="price.proDesc">Early Access is completely free — every Pro feature is unlocked with zero limits. The core version stays free forever.</p>
           <ul class="plan-ul">
-            <li data-i18n="pp1">Безлимитные подключения MCP-клиентов</li>
-            <li data-i18n="pp2">Сейф ключей AES-GCM 256 (<code>secret_exec</code>, <code>.env</code>)</li>
-            <li data-i18n="pp3">Автонастройка клиентов и правил агентов в 1 клик</li>
-            <li data-i18n="pp4">Импорт/экспорт <code>AGENTS.md</code> и Бриф для ИИ</li>
-            <li data-i18n="pp5">Тепловая карта аналитики и Персонализация</li>
-            <li data-i18n="pp6">Офлайн-ключ Ed25519 для всех ваших Mac</li>
+            <li data-i18n="pp1">Unlimited MCP client connections</li>
+            <li data-i18n="pp2">Secrets Vault AES-GCM 256 (<code>secret_exec</code>, <code>.env</code>)</li>
+            <li data-i18n="pp3">1-click client setup &amp; global agent rules</li>
+            <li data-i18n="pp4"><code>AGENTS.md</code> sync &amp; AI project briefs</li>
+            <li data-i18n="pp5">Analytics heatmap &amp; Personalization</li>
+            <li data-i18n="pp6">Offline Ed25519 key support (for future releases)</li>
           </ul>
-          <a href="https://t.me/Osman_Nuri_Dev" target="_blank" rel="noopener" id="buyBtn" class="btn-solid btn-full" data-i18n="price.buy">Написать для покупки Pro</a>
+          <a href="#install" id="buyBtn" class="btn-solid btn-full" data-i18n="price.buy">Download Early Access Free</a>
         </div>
       </div>
     </section>
@@ -322,8 +339,8 @@
       <span>© 2026 ContextKey · Osman Nuri Muspaev</span>
     </div>
     <div class="foot-r">
-      <button type="button" data-modal="privacy" data-i18n="foot.privacy">Приватность</button>
-      <button type="button" data-modal="eula" data-i18n="foot.eula">Оферта / EULA</button>
+      <button type="button" data-modal="privacy" data-i18n="foot.privacy">Privacy</button>
+      <button type="button" data-modal="eula" data-i18n="foot.eula">Terms / EULA</button>
       <a href="https://github.com/ContextKey/ContextKey" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>

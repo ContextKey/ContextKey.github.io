@@ -298,3 +298,5 @@ code, pre, kbd { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
   .topnav { display: none; }
   .split-header, .compare-grid, .vault-box, .hairline-grid, .plans-row { grid-template-columns: 1fr; }
 }
+
+#primaryDownloadBtn[hidden], #secondaryDownloadBtn[hidden], #brewRow[hidden] { display: none; }
