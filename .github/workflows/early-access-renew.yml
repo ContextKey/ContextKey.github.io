@@ -1,0 +1,83 @@
+name: Renew Early Access Lease
+
+on:
+  schedule:
+    # Every 2 days at 06:00 UTC (keeps a rolling 14-day signed lease fresh)
+    - cron: "0 6 */2 * *"
+  workflow_dispatch:
+    inputs:
+      enabled:
+        description: "Set to false to end Early Access immediately"
+        type: boolean
+        required: false
+        default: true
+      days:
+        description: "Lease lifetime in days (ignored when enabled=false)"
+        type: string
+        required: false
+        default: "14"
+
+permissions:
+  contents: write
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install cryptography
+        run: pip install --quiet cryptography
+
+      - name: Check signing secret
+        id: check
+        env:
+          EARLY_ACCESS_PRIVATE_KEY: ${{ secrets.EARLY_ACCESS_PRIVATE_KEY }}
+        run: |
+          if [ -z "$EARLY_ACCESS_PRIVATE_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::EARLY_ACCESS_PRIVATE_KEY secret is not set; skipping lease generation."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Issue signed 14-day EA1 lease
+        if: steps.check.outputs.configured == 'true'
+        env:
+          EARLY_ACCESS_PRIVATE_KEY: ${{ secrets.EARLY_ACCESS_PRIVATE_KEY }}
+          VAR_ENABLED: ${{ vars.EARLY_ACCESS_ENABLED }}
+          INPUT_ENABLED: ${{ inputs.enabled }}
+          INPUT_DAYS: ${{ inputs.days }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_ENABLED" ]; then
+            ENABLED="$INPUT_ENABLED"
+          elif [ -n "$VAR_ENABLED" ]; then
+            ENABLED="$VAR_ENABLED"
+          else
+            ENABLED="true"
+          fi
+          DAYS="${INPUT_DAYS:-14}"
+          python3 scripts/issue_early_access.py \
+            --enabled "$ENABLED" \
+            --days "$DAYS" \
+            --out early-access.json
+
+      - name: Commit updated early-access.json
+        if: steps.check.outputs.configured == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add early-access.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: renew signed early-access lease"
+            git push
+          fi

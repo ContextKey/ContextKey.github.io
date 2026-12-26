@@ -28,15 +28,15 @@ const i18n = {
     "nav.pricing": "Pricing",
     "nav.trust": "SHA-256",
     "nav.get": "Install",
-    "hero.meta": "macOS 13+ · Windows 10/11 · Linux · 100% local, no cloud",
+    "hero.meta": "macOS 13+ · Windows 10/11 · 100% local, no cloud",
     "hero.h1": "Your AI agent remembers every project and uses your keys — without ever seeing them.",
     "hero.gatekeeper": "macOS Gatekeeper / Homebrew (unsigned Early Access)",
     "unsigned.t": "Why unsigned? (Closed-Source Indie Early Access)",
-    "unsigned.d": "ContextKey is a closed-source, local-first indie app with no cloud and no telemetry. During Early Access it is free, so Apple/Microsoft signing certificates will be funded from the first revenue. Before running, compare the SHA-256 checksum from the release notes with <code>shasum -a 256 ContextKey-4.3.0.dmg</code> and verify artifacts on VirusTotal. Note: <code>secret_exec</code> output scrubbing prevents <em>accidental</em> leaks into chat logs, not deliberate exfiltration by arbitrary shell commands.",
+    "unsigned.d": "ContextKey is a closed-source, local-first indie app with no cloud and no telemetry (Proprietary EULA — not MIT/open-source). <code>github.com/ContextKey/ContextKey</code> hosts release binaries, <code>SHA256SUMS</code> checksums, and the issue tracker. During Early Access it is free, so Apple/Microsoft signing certificates will be funded from the first revenue. Before running, compare the SHA-256 checksum from the release notes with <code>shasum -a 256 ContextKey-4.4.0.dmg</code> and verify artifacts on VirusTotal. Note: <code>secret_exec</code> output scrubbing prevents <em>accidental</em> leaks into chat logs, not deliberate exfiltration by arbitrary shell commands.",
     "hero.lead": "Local secrets vault & cross-agent control plane. 100% local, no cloud: AES-GCM secrets with <code>[REDACTED]</code> output scrubbing, unified rules across 21+ MCP clients, and compact project handoffs in one local server.",
     "hero.copy": "Copy",
     "hero.earlyAccess": "Early Access — Free ($0)",
-    "shot.overview": "Overview &amp; charts",
+    "shot.overview": "Overview",
     "shot.agent_rules": "Agent Rules",
     "shot.map": "Graph View",
     "shot.tasks": "Task board",
@@ -61,18 +61,18 @@ const i18n = {
     "svg.llm": "LLM Chat",
     "svg.zeroKeys": "✕ zero raw keys",
     "svg.shell": "Shell Process",
-    "g1.t": "23 MCP tools",
+    "g1.t": "27 MCP tools",
     "g1.d": "Memory, suggestions, tasks, project passports and secrets. Single JSON store with atomic writes and POSIX <code>flock</code>.",
     "g2.t": "Seamless updates",
     "g2.d": "When the app updates, running <code>contextkey-mcp</code> hot-swaps itself via <code>execv</code> without breaking active chats.",
     "g3.t": "Agent rules",
     "g3.d": "1-click installs instructions into <code>GEMINI.md</code>, <code>CLAUDE.md</code>, <code>AGENTS.md</code> and <code>.cursor/rules</code>.",
-    "g4.t": "Analytics &amp; Heatmap",
-    "g4.d": "14-week activity heatmap, average cycle time, subtask completion rate and live MCP call log.",
+    "g4.t": "Live MCP log &amp; diagnostics",
+    "g4.d": "Inspect every tool call in real time, verify client permissions, and review task cycle metrics locally.",
     "guide.eyebrow": "MCP SETUP GUIDES",
     "guide.h2": "Connect any AI client in 10 seconds",
-    "cl.eyebrow": "RELEASE · v4.3.0",
-    "cl.h2": "What's new in ContextKey 4.3",
+    "cl.eyebrow": "RELEASE · v4.4.0",
+    "cl.h2": "What's new in ContextKey 4.4",
     "cl.1.t": "Vault &amp; E2EE Hardening",
     "cl.1.d": "Atomic <code>0600</code> file permissions, PBKDF2-HMAC-SHA256 (600k iterations, 12+ char passwords) for E2EE sync v2, and stricter <code>secret_exec</code> / <code>secret_export_env</code> repo scoping.",
     "cl.2.t": "MCP v3 Parity &amp; Smarter Errors",
@@ -82,7 +82,7 @@ const i18n = {
     "cl.4.t": "Path protection &amp; Safe Mode",
     "cl.4.d": "<code>workingDirectory</code> never hijacks nested Git repositories, and Safe Mode restores fail-closed read-only access when no prior profile backup exists.",
     "price.eyebrow": "PRICING",
-    "price.h2": "Early Access — Free while we polish v4.3+",
+    "price.h2": "Early Access — Free while we polish v4.4+",
     "bill.early": "Early Access",
     "bill.lifetime": "Planned Lifetime",
     "price.forever": "forever",
@@ -98,7 +98,7 @@ const i18n = {
     "pp2": "Secrets Vault AES-GCM 256 (<code>secret_exec</code>, <code>.env</code>)",
     "pp3": "1-click client setup &amp; global agent rules",
     "pp4": "<code>AGENTS.md</code> sync &amp; AI project briefs",
-    "pp5": "Analytics heatmap &amp; Personalization",
+    "pp5": "Task analytics &amp; Personalization",
     "pp6": "Offline Ed25519 key support (for future releases)",
     "price.buy": "Download Early Access Free",
     "foot.privacy": "Privacy",
@@ -111,15 +111,15 @@ const i18n = {
     "nav.pricing": "Тарифы",
     "nav.trust": "SHA-256",
     "nav.get": "Установить",
-    "hero.meta": "macOS 13+ · Windows 10/11 · Linux · 100% локально, без облака",
+    "hero.meta": "macOS 13+ · Windows 10/11 · 100% локально, без облака",
     "hero.h1": "ИИ-агент помнит весь проект и пользуется ключами — но никогда их не видит.",
     "hero.gatekeeper": "macOS Gatekeeper / Homebrew (неподписанный Early Access)",
     "unsigned.t": "Почему без подписи? (Закрытый код, Early Access)",
-    "unsigned.d": "ContextKey — локальное инди-приложение с закрытым кодом, без облака и телеметрии. В Early Access оно бесплатно, а сертификаты подписи Apple/Microsoft появятся с первых доходов. Перед запуском сверьте SHA-256 из релиза: <code>shasum -a 256 ContextKey-4.3.0.dmg</code> и проверьте файлы на VirusTotal. Важно: маскирование <code>secret_exec</code> защищает от <em>случайной</em> утечки в вывод и чат LLM, но не от намеренной эксфильтрации произвольной командой.",
+    "unsigned.d": "ContextKey — локальное инди-приложение с закрытым кодом, без облака и телеметрии (проприетарная EULA, не MIT/open-source). В <code>github.com/ContextKey/ContextKey</code> лежат релизы, бинарники, <code>SHA256SUMS</code> и issue tracker. В Early Access оно бесплатно, а сертификаты подписи Apple/Microsoft появятся с первых доходов. Перед запуском сверьте SHA-256 из релиза: <code>shasum -a 256 ContextKey-4.4.0.dmg</code> и проверьте файлы на VirusTotal. Важно: маскирование <code>secret_exec</code> защищает от <em>случайной</em> утечки в вывод и чат LLM, но не от намеренной эксфильтрации произвольной командой.",
     "hero.lead": "Локальный сейф ключей и Control Plane для ИИ-агентов. 100% локально, без облака: AES-GCM сейф с маскированием <code>[REDACTED]</code>, единые правила для 21+ MCP-клиентов и компактные паспорта проектов.",
     "hero.copy": "Копировать",
     "hero.earlyAccess": "Early Access — бесплатно ($0)",
-    "shot.overview": "Обзор и графики",
+    "shot.overview": "Обзор",
     "shot.agent_rules": "Правила агентов",
     "shot.map": "Граф связей",
     "shot.tasks": "Канбан задач",
@@ -144,18 +144,18 @@ const i18n = {
     "svg.llm": "Чат с LLM",
     "svg.zeroKeys": "✕ 0 открытых ключей",
     "svg.shell": "Shell-процесс",
-    "g1.t": "23 MCP-инструмента",
+    "g1.t": "27 MCP-инструментов",
     "g1.d": "Память, предложения, задачи, паспорта проектов и ключи. Единый JSON-store с атомарной записью и POSIX-локом <code>flock</code>.",
     "g2.t": "Бесшовное обновление",
     "g2.d": "При обновлении приложения запущенный <code>contextkey-mcp</code> сам подменяет образ в памяти через <code>execv</code> без обрыва чата.",
     "g3.t": "Правила для агентов",
     "g3.d": "В 1 клик прописывает инструкции в <code>GEMINI.md</code>, <code>CLAUDE.md</code>, <code>AGENTS.md</code> и <code>.cursor/rules</code>, чтобы агенты сами вели задачи.",
-    "g4.t": "Аналитика и Heatmap",
-    "g4.d": "Тепловая карта активности за 14 недель, среднее время цикла задач, процент подзадач и живой лог каждого вызова.",
+    "g4.t": "Живой лог MCP и диагностика",
+    "g4.d": "Просматривайте каждый вызов инструмента в реальном времени, проверяйте права клиентов и метрики задач локально.",
     "guide.eyebrow": "ИНСТРУКЦИИ MCP",
     "guide.h2": "Подключение любого ИИ-клиента за 10 секунд",
-    "cl.eyebrow": "РЕЛИЗ · v4.3.0",
-    "cl.h2": "Что нового в ContextKey 4.3",
+    "cl.eyebrow": "РЕЛИЗ · v4.4.0",
+    "cl.h2": "Что нового в ContextKey 4.4",
     "cl.1.t": "Усиление Сейфа и E2EE",
     "cl.1.d": "Атомарные права <code>0600</code>, PBKDF2-HMAC-SHA256 (600 000 итераций, пароль от 12 символов) для E2EE sync v2 и жёсткая привязка <code>secret_exec</code> / <code>secret_export_env</code> к проекту.",
     "cl.2.t": "Паритет MCP v3 и понятные ошибки",
@@ -165,7 +165,7 @@ const i18n = {
     "cl.4.t": "Защита путей и Safe Mode",
     "cl.4.d": "<code>workingDirectory</code> не перехватывает вложенные Git-репозитории, а Safe Mode восстанавливает только read-only при отсутствии бэкапа прав.",
     "price.eyebrow": "ТАРИФЫ",
-    "price.h2": "Early Access — бесплатно в v4.3+",
+    "price.h2": "Early Access — бесплатно в v4.4+",
     "bill.early": "Early Access",
     "bill.lifetime": "Планируемый Lifetime",
     "price.forever": "навсегда",
@@ -181,7 +181,7 @@ const i18n = {
     "pp2": "Сейф ключей AES-GCM 256 (<code>secret_exec</code>, <code>.env</code>)",
     "pp3": "Автонастройка клиентов и правил агентов в 1 клик",
     "pp4": "Импорт/экспорт <code>AGENTS.md</code> и Бриф для ИИ",
-    "pp5": "Тепловая карта аналитики и Персонализация",
+    "pp5": "Аналитика задач и Персонализация",
     "pp6": "Офлайн-ключ Ed25519 (сохранён для будущих релизов)",
     "price.buy": "Скачать Early Access бесплатно",
     "foot.privacy": "Приватность",
@@ -237,13 +237,13 @@ function detectOS() {
 
 let currentOS = detectOS();
 let releaseState = {
-  tag: "v4.3.0",
+  tag: "v4.4.0",
   releasesUrl: "https://github.com/ContextKey/ContextKey/releases/latest",
-  macosDmg: "https://github.com/ContextKey/ContextKey/releases/download/v4.3.0/ContextKey-4.3.0.dmg",
-  winExe: "https://github.com/ContextKey/ContextKey/releases/download/v4.3.0/ContextKey_4.3.0_x64-setup.exe",
-  winMsi: "https://github.com/ContextKey/ContextKey/releases/download/v4.3.0/ContextKey_4.3.0_x64_en-US.msi",
-  linuxAppImage: "https://github.com/ContextKey/ContextKey/releases/download/v4.3.0/ContextKey_4.3.0_amd64.AppImage",
-  linuxDeb: "https://github.com/ContextKey/ContextKey/releases/download/v4.3.0/ContextKey_4.3.0_amd64.deb"
+  macosDmg: "https://github.com/ContextKey/ContextKey/releases/download/v4.4.0/ContextKey-4.4.0.dmg",
+  winExe: "https://github.com/ContextKey/ContextKey/releases/download/v4.4.0/ContextKey_4.4.0_x64-setup.exe",
+  winMsi: "https://github.com/ContextKey/ContextKey/releases/download/v4.4.0/ContextKey_4.4.0_x64_en-US.msi",
+  linuxAppImage: null,
+  linuxDeb: null
 };
 
 function renderInstallOS() {
@@ -252,7 +252,12 @@ function renderInstallOS() {
   const secondary = document.getElementById("secondaryDownloadBtn");
   const hint = document.getElementById("installHint");
   const allLink = document.getElementById("allReleasesLink");
+  const linuxTab = document.getElementById("linuxOsTab");
   if (!primary || !hint) return;
+
+  const hasLinux = Boolean(releaseState.linuxAppImage || releaseState.linuxDeb);
+  if (linuxTab) linuxTab.hidden = !hasLinux;
+  if (currentOS === "linux" && !hasLinux) currentOS = "macos";
 
   document.querySelectorAll(".os-tab").forEach((b) => {
     b.classList.toggle("active", b.dataset.os === currentOS);
@@ -307,8 +312,8 @@ function renderInstallOS() {
   if (allLink) {
     allLink.href = releaseState.releasesUrl;
     allLink.textContent = lang === "ru"
-      ? `Все файлы релиза ${releaseState.tag} на GitHub →`
-      : `All ${releaseState.tag} release files on GitHub →`;
+      ? `Релиз ${releaseState.tag}, бинарники, SHA-256 и issue tracker на GitHub →`
+      : `Releases (${releaseState.tag}), binaries, SHA-256 & issue tracker on GitHub →`;
   }
 }
 
@@ -358,8 +363,8 @@ const simModes = {
     },
     bad: false,
     code: {
-      en: `# Project: ContextKey\nWriteLang: en\nRepo:  ~/Projects/ContextKey\nStack: Swift 5.10, SwiftUI, Rust/Tauri, MCP stdio\nBuild: cargo test --workspace && npm run build\nTasks: [inProgress] v4.3.0 Security & MCP Parity\nRules: Use task_update on completion; never store raw secrets`,
-      ru: `# Project: ContextKey\nWriteLang: ru\nRepo:  ~/Проекты/ContextKey\nStack: Swift 5.10, SwiftUI, Rust/Tauri, MCP stdio\nBuild: cargo test --workspace && npm run build\nTasks: [inProgress] v4.3.0 Security & MCP Parity\nRules: Обновляйте task_update при завершении; не храните секреты в памяти`
+      en: `# Project: ContextKey\nWriteLang: en\nRepo:  ~/Projects/ContextKey\nStack: Swift 5.10, SwiftUI, Rust/Tauri, MCP stdio\nBuild: cargo test --workspace && npm run build\nTasks: [inProgress] v4.4.0 Security & MCP Parity\nRules: Use task_update on completion; never store raw secrets`,
+      ru: `# Project: ContextKey\nWriteLang: ru\nRepo:  ~/Проекты/ContextKey\nStack: Swift 5.10, SwiftUI, Rust/Tauri, MCP stdio\nBuild: cargo test --workspace && npm run build\nTasks: [inProgress] v4.4.0 Security & MCP Parity\nRules: Обновляйте task_update при завершении; не храните секреты в памяти`
     }
   },
   vault: {

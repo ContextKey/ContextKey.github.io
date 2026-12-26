@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ContextKey — Local Secrets Vault & Cross-Agent Control Plane</title>
-  <meta name="description" content="100% local, no-cloud desktop app and MCP server for macOS, Windows, and Linux: AES-GCM secrets vault with [REDACTED] execution, cross-agent rules, project passports, and tasks." />
+  <meta name="description" content="100% local, no-cloud desktop app and MCP server for macOS and Windows: AES-GCM secrets vault with [REDACTED] execution, cross-agent rules, project passports, and tasks." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ContextKey — Local Secrets Vault & Cross-Agent Control Plane" />
-  <meta property="og:description" content="100% local-first desktop app & MCP server for macOS, Windows, and Linux: AES-GCM encrypted API keys with [REDACTED] execution, cross-agent rules, and structured project handoffs." />
+  <meta property="og:description" content="100% local-first desktop app & MCP server for macOS and Windows: AES-GCM encrypted API keys with [REDACTED] execution, cross-agent rules, and structured project handoffs." />
   <meta property="og:image" content="https://contextkey.github.io/assets/shots/overview.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ContextKey — Zero-Leak Vault & Control Plane for AI Agents" />
@@ -23,7 +23,7 @@
       <a href="#top" class="logo">
         <img src="assets/icon.png" alt="ContextKey" />
         <span>ContextKey</span>
-        <kbd id="versionBadge">4.3.0</kbd>
+        <kbd id="versionBadge">4.4.0</kbd>
       </a>
       <nav class="topnav">
         <a href="#showcase" data-i18n="nav.app">Interface</a>
@@ -44,7 +44,7 @@
     <section class="hero container">
       <div class="hero-meta">
         <span class="meta-dot"></span>
-        <span data-i18n="hero.meta">macOS 13+ · Windows 10/11 · Linux · 100% local, no cloud</span>
+        <span data-i18n="hero.meta">macOS 13+ · Windows 10/11 · 100% local, no cloud</span>
       </div>
       <h1 class="hero-h1" data-i18n="hero.h1">
         Your AI agent remembers every project and uses your keys — without ever seeing them.
@@ -57,12 +57,12 @@
         <div class="os-tabs" role="tablist" aria-label="Operating system">
           <button type="button" class="os-tab active" data-os="macos">macOS</button>
           <button type="button" class="os-tab" data-os="windows">Windows</button>
-          <button type="button" class="os-tab" data-os="linux">Linux</button>
+          <button type="button" class="os-tab" data-os="linux" id="linuxOsTab" hidden>Linux</button>
         </div>
 
         <div class="install-links">
-          <a id="primaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v4.3.0/ContextKey-4.3.0.dmg" class="btn-solid btn-lg">Download for macOS (.dmg)</a>
-          <a id="secondaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v4.3.0/ContextKey_4.3.0_x64_en-US.msi" class="btn-outline btn-lg" hidden>.msi installer</a>
+          <a id="primaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v4.4.0/ContextKey-4.4.0.dmg" class="btn-solid btn-lg">Download for macOS (.dmg)</a>
+          <a id="secondaryDownloadBtn" href="https://github.com/ContextKey/ContextKey/releases/download/v4.4.0/ContextKey_4.4.0_x64_en-US.msi" class="btn-outline btn-lg" hidden>.msi installer</a>
           <a href="#pricing" class="btn-outline btn-lg" data-i18n="hero.earlyAccess">Early Access — Free ($0)</a>
         </div>
 
@@ -75,21 +75,21 @@
           </div>
           <p id="installHint" class="install-hint">After installing .dmg, run once: <code>xattr -dr com.apple.quarantine /Applications/ContextKey.app</code></p>
         </details>
-        <a id="allReleasesLink" href="https://github.com/ContextKey/ContextKey/releases/latest" target="_blank" rel="noopener" class="all-releases-link">All v4.3.0 release files &amp; SHA-256 on GitHub →</a>
+        <a id="allReleasesLink" href="https://github.com/ContextKey/ContextKey/releases/latest" target="_blank" rel="noopener" class="all-releases-link">Releases, binaries, SHA-256 &amp; issue tracker on GitHub →</a>
       </div>
     </section>
 
     <!-- REAL APP SHOWCASE -->
     <section id="showcase" class="showcase container reveal">
       <div class="showcase-tabs" role="tablist">
-        <button class="sc-tab active" data-shot="overview" data-i18n="shot.overview">Overview &amp; charts</button>
+        <button class="sc-tab active" data-shot="overview" data-i18n="shot.overview">Overview</button>
+        <button class="sc-tab" data-shot="vault" data-i18n="shot.vault">Secrets Vault</button>
         <button class="sc-tab" data-shot="agent_rules" data-i18n="shot.agent_rules">Agent Rules</button>
-        <button class="sc-tab" data-shot="map" data-i18n="shot.map">Graph View</button>
+        <button class="sc-tab" data-shot="connections" data-i18n="shot.connections">Live MCP log</button>
         <button class="sc-tab" data-shot="tasks" data-i18n="shot.tasks">Task board</button>
         <button class="sc-tab" data-shot="projects" data-i18n="shot.projects">Project passports</button>
         <button class="sc-tab" data-shot="analytics" data-i18n="shot.analytics">Analytics</button>
-        <button class="sc-tab" data-shot="connections" data-i18n="shot.connections">Live MCP log</button>
-        <button class="sc-tab" data-shot="vault" data-i18n="shot.vault">Secrets Vault</button>
+        <button class="sc-tab" data-shot="map" data-i18n="shot.map">Graph View</button>
       </div>
 
       <div class="window-frame">
@@ -200,7 +200,7 @@
     <section class="container section-pad reveal">
       <div class="hairline-grid">
         <div class="hg-cell spotlight">
-          <h3 data-i18n="g1.t">23 MCP tools</h3>
+          <h3 data-i18n="g1.t">27 MCP tools</h3>
           <p data-i18n="g1.d">Memory, suggestions, tasks, project passports and secrets. Single JSON store with atomic writes and POSIX <code>flock</code>.</p>
         </div>
         <div class="hg-cell spotlight">
@@ -212,8 +212,8 @@
           <p data-i18n="g3.d">1-click installs instructions into <code>GEMINI.md</code>, <code>CLAUDE.md</code>, <code>AGENTS.md</code> and <code>.cursor/rules</code>.</p>
         </div>
         <div class="hg-cell spotlight">
-          <h3 data-i18n="g4.t">Analytics &amp; Heatmap</h3>
-          <p data-i18n="g4.d">14-week activity heatmap, average cycle time, subtask completion rate and live MCP call log.</p>
+          <h3 data-i18n="g4.t">Live MCP log &amp; diagnostics</h3>
+          <p data-i18n="g4.d">Inspect every tool call in real time, verify client permissions, and review task cycle metrics locally.</p>
         </div>
       </div>
     </section>
@@ -246,8 +246,8 @@
     <!-- CHANGELOG -->
     <section id="changelog" class="container section-pad reveal">
       <div class="vault-box spotlight" style="display:block">
-        <p class="eyebrow" data-i18n="cl.eyebrow">RELEASE · v4.3.0</p>
-        <h2 class="h2" style="margin-bottom:14px" data-i18n="cl.h2">What's new in ContextKey 4.3</h2>
+        <p class="eyebrow" data-i18n="cl.eyebrow">RELEASE · v4.4.0</p>
+        <h2 class="h2" style="margin-bottom:14px" data-i18n="cl.h2">What's new in ContextKey 4.4</h2>
         <div class="hairline-grid" style="margin-top:0">
           <div class="hg-cell">
             <h3 data-i18n="cl.1.t">Vault &amp; E2EE Hardening</h3>
@@ -273,7 +273,7 @@
     <section id="why-unsigned" class="container section-pad reveal">
       <div class="hg-cell" style="padding:28px;border:1px solid rgba(128,128,128,.3);border-radius:12px">
         <h3 data-i18n="unsigned.t">Why unsigned? (Closed-Source Indie Early Access)</h3>
-        <p data-i18n="unsigned.d">ContextKey is a closed-source, local-first indie app with no cloud and no telemetry. During Early Access it is free, so Apple/Microsoft signing certificates will be funded from the first revenue. Before running, compare the SHA-256 checksum from the release notes with <code>shasum -a 256 ContextKey-4.3.0.dmg</code> and verify artifacts on VirusTotal. Note: <code>secret_exec</code> output scrubbing prevents <em>accidental</em> leaks into chat logs, not deliberate exfiltration by arbitrary shell commands.</p>
+        <p data-i18n="unsigned.d">ContextKey is a closed-source, local-first indie app with no cloud and no telemetry (Proprietary EULA — not MIT/open-source). <code>github.com/ContextKey/ContextKey</code> hosts release binaries, <code>SHA256SUMS</code> checksums, and the issue tracker. During Early Access it is free, so Apple/Microsoft signing certificates will be funded from the first revenue. Before running, compare the SHA-256 checksum from the release notes with <code>shasum -a 256 ContextKey-4.4.0.dmg</code> and verify artifacts on VirusTotal. Note: <code>secret_exec</code> output scrubbing prevents <em>accidental</em> leaks into chat logs, not deliberate exfiltration by arbitrary shell commands.</p>
       </div>
     </section>
 
@@ -282,7 +282,7 @@
       <div class="pricing-head">
         <div>
           <p class="eyebrow" data-i18n="price.eyebrow">PRICING</p>
-          <h2 class="h2" data-i18n="price.h2">Early Access — Free while we polish v4.3+</h2>
+          <h2 class="h2" data-i18n="price.h2">Early Access — Free while we polish v4.4+</h2>
         </div>
         <div class="seg-switch" role="group">
           <button class="seg active" data-plan="early" data-i18n="bill.early">Early Access</button>
@@ -317,7 +317,7 @@
             <li data-i18n="pp2">Secrets Vault AES-GCM 256 (<code>secret_exec</code>, <code>.env</code>)</li>
             <li data-i18n="pp3">1-click client setup &amp; global agent rules</li>
             <li data-i18n="pp4"><code>AGENTS.md</code> sync &amp; AI project briefs</li>
-            <li data-i18n="pp5">Analytics heatmap &amp; Personalization</li>
+            <li data-i18n="pp5">Task analytics &amp; Personalization</li>
             <li data-i18n="pp6">Offline Ed25519 key support (for future releases)</li>
           </ul>
           <a href="#install" id="buyBtn" class="btn-solid btn-full" data-i18n="price.buy">Download Early Access Free</a>
