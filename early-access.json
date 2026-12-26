@@ -1,0 +1,7 @@
+{
+  "token": "EA1.eyJlbmFibGVkIjp0cnVlLCJleHAiOjE3OTk1Mjk2MTgsImlhdCI6MTc5ODMyMDAxOCwibWVzc2FnZSI6IkVhcmx5IEFjY2VzcyBpcyBhY3RpdmUiLCJ2IjoxfQ.plbCj7iMD8CbKqtWM9U0BtkmR1-XsQc2OBnva1kgSreDVPY8pVorCfnug2leDEp_CR9oO775If2drjtvpmfwAQ",
+  "enabled": true,
+  "iat": 1798320018,
+  "exp": 1799529618,
+  "message": "Early Access is active"
+}
