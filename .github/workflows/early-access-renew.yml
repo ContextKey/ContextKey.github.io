@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.EA_PUSH_TOKEN || github.token }}
 
       - name: Setup Python
         uses: actions/setup-python@v5
