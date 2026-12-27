@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContextKey — Changelog</title>
+  <meta name="description" content="Complete release history and changelog for ContextKey." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .cl-page { max-width: 860px; margin: 0 auto; padding: 110px 20px 80px; }
+    .cl-back { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted, #9aa0b4); text-decoration: none; margin-bottom: 18px; }
+    .cl-back:hover { color: var(--text, #eaecef); }
+    .cl-entry { border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 24px; margin-bottom: 18px; background: rgba(255,255,255,0.02); }
+    .cl-entry-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .cl-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(94,106,210,0.18); color: #a5b4fc; }
+    .cl-tag.latest { background: rgba(51,184,107,0.18); color: #6ee7b7; }
+    .cl-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: #9aa0b4; }
+    .cl-plat { padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); font-size: 11px; }
+    .cl-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+    .cl-item h4 { margin: 0 0 4px; font-size: 14px; }
+    .cl-item p { margin: 0; font-size: 13px; color: #9aa0b4; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/icon.png" alt="ContextKey" />
+        <span>ContextKey</span>
+      </a>
+      <div class="top-actions">
+        <button id="clLangBtn" class="lang-btn" type="button">RU</button>
+        <a href="index.html#install" class="btn-solid" id="clInstallBtn">Install</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cl-page">
+    <a href="index.html" class="cl-back" id="clBack">← Back to home</a>
+    <p class="eyebrow" id="clEyebrow">RELEASE HISTORY</p>
+    <h1 class="h2" style="margin-bottom:8px" id="clTitle">Changelog</h1>
+    <p class="muted-p" style="margin-bottom:28px" id="clSub">Every ContextKey release from the earliest public builds to the latest version.</p>
+    <div id="clContainer"></div>
+  </main>
+
+  <footer class="footer container">
+    <div class="foot-l">
+      <img src="assets/icon.png" alt="ContextKey" />
+      <span>© 2026 ContextKey · Osman Nuri Muspaev</span>
+    </div>
+    <div class="foot-r">
+      <a href="https://github.com/ContextKey/ContextKey/releases" target="_blank" rel="noopener">GitHub Releases</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let lang = localStorage.getItem("ck_lang") || ((navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en");
+      let data = null;
+
+      function applyText() {
+        const ru = lang === "ru";
+        document.documentElement.lang = lang;
+        document.getElementById("clLangBtn").textContent = ru ? "EN" : "RU";
+        document.getElementById("clInstallBtn").textContent = ru ? "Установить" : "Install";
+        document.getElementById("clBack").textContent = ru ? "← На главную" : "← Back to home";
+        document.getElementById("clEyebrow").textContent = ru ? "ИСТОРИЯ РЕЛИЗОВ" : "RELEASE HISTORY";
+        document.getElementById("clTitle").textContent = ru ? "История изменений" : "Changelog";
+        document.getElementById("clSub").textContent = ru
+          ? "Все версии ContextKey — от первых сборок до самого свежего релиза."
+          : "Every ContextKey release from the earliest public builds to the latest version.";
+        render();
+      }
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      }
+
+      function render() {
+        const box = document.getElementById("clContainer");
+        if (!data || !Array.isArray(data.releases)) return;
+        const ru = lang === "ru";
+        const platLabel = { macos: "macOS", windows: "Windows", linux: "Linux" };
+        box.innerHTML = data.releases.map((r, idx) => {
+          const isLatest = r.tag === data.latestCompleteTag || (idx === 0 && r.complete);
+          const title = (r.title && (r.title[lang] || r.title.en)) || r.tag;
+          const items = (r.items || []).map((it) => `
+            <div class="cl-item">
+              <h4>${esc(it.t && (it.t[lang] || it.t.en))}</h4>
+              <p>${esc(it.d && (it.d[lang] || it.d.en))}</p>
+            </div>
+          `).join("");
+          const plats = (r.platforms || []).map((p) => `<span class="cl-plat">${esc(platLabel[p] || p)}</span>`).join("");
+          const statusBadge = r.complete
+            ? ""
+            : `<span class="cl-plat" style="border-color:rgba(251,191,36,.4);color:#fbbf24">${ru ? "сборка неполная" : "partial build"}</span>`;
+          return `
+            <article class="cl-entry" id="${esc(r.tag)}">
+              <div class="cl-entry-head">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <span class="cl-tag${isLatest ? " latest" : ""}">${esc(r.tag)}</span>
+                  <h3 style="margin:0;font-size:17px">${esc(title)}</h3>
+                </div>
+                <div class="cl-meta">
+                  ${plats}
+                  ${statusBadge}
+                  <span>${esc(r.date || "")}</span>
+                  <a href="https://github.com/ContextKey/ContextKey/releases/tag/${encodeURIComponent(r.tag)}" target="_blank" rel="noopener" style="color:#a5b4fc;text-decoration:none">GitHub →</a>
+                </div>
+              </div>
+              <div class="cl-list">${items}</div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("clLangBtn").addEventListener("click", () => {
+        lang = lang === "ru" ? "en" : "ru";
+        localStorage.setItem("ck_lang", lang);
+        applyText();
+      });
+
+      fetch("changelog.json", { cache: "no-store" })
+        .then((r) => r.json())
+        .then((json) => { data = json; applyText(); })
+        .catch(() => { applyText(); });
+    })();
+  </script>
+</body>
+</html>

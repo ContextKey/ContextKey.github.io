@@ -72,6 +72,7 @@ const i18n = {
     "guide.eyebrow": "MCP SETUP GUIDES",
     "guide.h2": "Connect any AI client in 10 seconds",
     "cl.eyebrow": "RELEASE · v4.4.0",
+    "cl.history": "View changelog →",
     "cl.h2": "What's new in ContextKey 4.4",
     "cl.1.t": "Vault &amp; E2EE Hardening",
     "cl.1.d": "Atomic <code>0600</code> file permissions, PBKDF2-HMAC-SHA256 (600k iterations, 12+ char passwords) for E2EE sync v2, and stricter <code>secret_exec</code> / <code>secret_export_env</code> repo scoping.",
@@ -155,6 +156,7 @@ const i18n = {
     "guide.eyebrow": "ИНСТРУКЦИИ MCP",
     "guide.h2": "Подключение любого ИИ-клиента за 10 секунд",
     "cl.eyebrow": "РЕЛИЗ · v4.4.0",
+    "cl.history": "Посмотреть историю изменений →",
     "cl.h2": "Что нового в ContextKey 4.4",
     "cl.1.t": "Усиление Сейфа и E2EE",
     "cl.1.d": "Атомарные права <code>0600</code>, PBKDF2-HMAC-SHA256 (600 000 итераций, пароль от 12 символов) для E2EE sync v2 и жёсткая привязка <code>secret_exec</code> / <code>secret_export_env</code> к проекту.",
@@ -551,4 +553,40 @@ window.addEventListener("hashchange", () => setTimeout(revealPassed, 50));
 window.addEventListener("scroll", revealPassed, { passive: true });
 revealPassed();
 
+let changelogData = null;
+function escHtml(s) {
+  return String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+function renderLatestChangelog() {
+  if (!changelogData || !Array.isArray(changelogData.releases)) return;
+  const target =
+    changelogData.releases.find((r) => r.tag === changelogData.latestCompleteTag) ||
+    changelogData.releases.find((r) => r.complete) ||
+    changelogData.releases[0];
+  if (!target) return;
+  const eyebrow = document.getElementById("changelogEyebrow");
+  const title = document.getElementById("changelogTitle");
+  const grid = document.getElementById("changelogGrid");
+  const ru = lang === "ru";
+  if (eyebrow) eyebrow.textContent = `${ru ? "РЕЛИЗ" : "RELEASE"} · ${target.tag}`;
+  if (title) {
+    const tText = (target.title && (target.title[lang] || target.title.en)) || target.tag;
+    title.textContent = ru ? `Что нового в ContextKey ${target.tag.replace(/^v/, "")} — ${tText}` : `What's new in ContextKey ${target.tag.replace(/^v/, "")}`;
+  }
+  if (grid && Array.isArray(target.items) && target.items.length > 0) {
+    grid.innerHTML = target.items.slice(0, 4).map((it) => `
+      <div class="hg-cell">
+        <h3>${escHtml(it.t && (it.t[lang] || it.t.en))}</h3>
+        <p>${escHtml(it.d && (it.d[lang] || it.d.en))}</p>
+      </div>
+    `).join("");
+  }
+}
+const _origLangBtn = document.getElementById("langBtn");
+if (_origLangBtn) _origLangBtn.addEventListener("click", () => setTimeout(renderLatestChangelog, 0));
+
 setLang(lang);
+fetch("changelog.json", { cache: "no-store" })
+  .then((r) => r.json())
+  .then((json) => { changelogData = json; renderLatestChangelog(); })
+  .catch(() => {});

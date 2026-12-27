@@ -246,9 +246,14 @@
     <!-- CHANGELOG -->
     <section id="changelog" class="container section-pad reveal">
       <div class="vault-box spotlight" style="display:block">
-        <p class="eyebrow" data-i18n="cl.eyebrow">RELEASE · v4.4.0</p>
-        <h2 class="h2" style="margin-bottom:14px" data-i18n="cl.h2">What's new in ContextKey 4.4</h2>
-        <div class="hairline-grid" style="margin-top:0">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px">
+          <div>
+            <p class="eyebrow" id="changelogEyebrow" data-i18n="cl.eyebrow">RELEASE · v4.4.0</p>
+            <h2 class="h2" id="changelogTitle" style="margin:0" data-i18n="cl.h2">What's new in ContextKey 4.4</h2>
+          </div>
+          <a href="changelog.html" class="btn-outline" id="viewChangelogBtn" data-i18n="cl.history">View changelog →</a>
+        </div>
+        <div class="hairline-grid" id="changelogGrid" style="margin-top:0">
           <div class="hg-cell">
             <h3 data-i18n="cl.1.t">Vault &amp; E2EE Hardening</h3>
             <p data-i18n="cl.1.d">Atomic <code>0600</code> file permissions, PBKDF2-HMAC-SHA256 (600k iterations, 12+ char passwords) for E2EE sync v2, and stricter <code>secret_exec</code> / <code>secret_export_env</code> repo scoping.</p>
