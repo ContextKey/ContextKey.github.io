@@ -1,39 +1,151 @@
 {
-  "latestCompleteTag": "v2.1.2",
+  "latestCompleteTag": "v4.4.0",
   "releases": [
+    {
+      "tag": "v1.0.0",
+      "date": "2026-12-13",
+      "complete": false,
+      "platforms": [
+        "macos"
+      ],
+      "title": {
+        "en": "ContextKey 1.0.0",
+        "ru": "ContextKey 1.0.0"
+      },
+      "items": [
+        {
+          "t": {
+            "en": "Native macOS app (Universal",
+            "ru": "Native macOS app (Universal"
+          },
+          "d": {
+            "en": "Apple Silicon & Intel)",
+            "ru": "Apple Silicon & Intel)"
+          }
+        },
+        {
+          "t": {
+            "en": "Local-first memory, project passports (`project_context`), Kanban tasks, and AES",
+            "ru": "Local-first memory, project passports (`project_context`), Kanban tasks, and AES"
+          },
+          "d": {
+            "en": "Local-first memory, project passports (`project_context`), Kanban tasks, and AES-GCM 256 Secrets Vault (`secret_exec`, `secret_export_env`)",
+            "ru": "Local-first memory, project passports (`project_context`), Kanban tasks, and AES-GCM 256 Secrets Vault (`secret_exec`, `secret_export_env`)"
+          }
+        },
+        {
+          "t": {
+            "en": "1-click MCP setup for 11 AI clients + seamless auto-reexec",
+            "ru": "1-click MCP setup for 11 AI clients + seamless auto-reexec"
+          },
+          "d": {
+            "en": "1-click MCP setup for 11 AI clients + seamless auto-reexec",
+            "ru": "1-click MCP setup for 11 AI clients + seamless auto-reexec"
+          }
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.0",
+      "date": "2026-12-17",
+      "complete": true,
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "title": {
+        "en": "ContextKey v1.1.0",
+        "ru": "ContextKey v1.1.0"
+      },
+      "items": [
+        {
+          "t": {
+            "en": "Release",
+            "ru": "Релиз"
+          },
+          "d": {
+            "en": "ContextKey v1.1.0",
+            "ru": "ContextKey v1.1.0"
+          }
+        }
+      ]
+    },
+    {
+      "tag": "v2.0.0",
+      "date": "2026-12-21",
+      "complete": true,
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "title": {
+        "en": "ContextKey v2.0.0",
+        "ru": "ContextKey v2.0.0"
+      },
+      "items": [
+        {
+          "t": {
+            "en": "Release",
+            "ru": "Релиз"
+          },
+          "d": {
+            "en": "ContextKey v2.0.0",
+            "ru": "ContextKey v2.0.0"
+          }
+        }
+      ]
+    },
     {
       "tag": "v4.4.0",
       "date": "2026-12-26",
-      "complete": false,
-      "platforms": ["macos", "windows"],
+      "complete": true,
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
       "title": {
         "en": "Cross-Agent Sessions, Multi-Provider Search & Signed Early Access",
         "ru": "Сессии всех агентов, поиск и подписанный Early Access"
       },
       "items": [
         {
-          "t": { "en": "Cross-Agent Session Continuity", "ru": "Единый архив и handoff сессий" },
+          "t": {
+            "en": "Cross-Agent Session Continuity",
+            "ru": "Единый архив и handoff сессий"
+          },
           "d": {
             "en": "Read-only incremental indexing into sessions.sqlite (WAL + FTS5) across Codex, Claude Code, Antigravity, Hermes, OpenCode (v1/v2), Cursor, Cline, Roo Code, Zed, Continue.dev, and Windsurf with real chat titles and deduplication.",
             "ru": "Read-only инкрементальный сбор в sessions.sqlite (WAL + FTS5) для Codex, Claude Code, Antigravity, Hermes, OpenCode (v1/v2), Cursor, Cline, Roo Code, Zed, Continue.dev и Windsurf с реальными названиями чатов и дедупликацией."
           }
         },
         {
-          "t": { "en": "GFM Tables & Native Desktop Styling", "ru": "GFM-таблицы и родные стили Desktop" },
+          "t": {
+            "en": "GFM Tables & Native Desktop Styling",
+            "ru": "GFM-таблицы и родные стили Desktop"
+          },
           "d": {
             "en": "Added aligned Markdown tables, blockquotes, and dividers on both macOS and Desktop, plus native .sess-* CSS styling without external frameworks.",
             "ru": "Добавлены выровненные Markdown-таблицы, цитаты и разделители на macOS и Desktop, а также родные стили .sess-* без внешних фреймворков."
           }
         },
         {
-          "t": { "en": "Rolling Signed Early Access (EA1)", "ru": "Автопродлеваемый подписанный Early Access (EA1)" },
+          "t": {
+            "en": "Rolling Signed Early Access (EA1)",
+            "ru": "Автопродлеваемый подписанный Early Access (EA1)"
+          },
           "d": {
             "en": "14-day Ed25519-signed Early Access lease auto-renewed via GitHub Actions with clock-rollback protection (maxSeenAt). User data is never locked.",
             "ru": "14-дневный подписанный Ed25519-сертификат с автопродлением через GitHub Actions и защитой от открутки часов (maxSeenAt). Данные пользователя никогда не блокируются."
           }
         },
         {
-          "t": { "en": "Security Hardening", "ru": "Усиление безопасности" },
+          "t": {
+            "en": "Security Hardening",
+            "ru": "Усиление безопасности"
+          },
           "d": {
             "en": "Strict Tauri WebView CSP, console/debugger stripping in Vite, --remap-path-prefix and debug=false in Rust, ENABLE_NS_ASSERTIONS=NO in Swift Release.",
             "ru": "Строгий CSP в Tauri WebView, удаление console/debugger в Vite, --remap-path-prefix и debug=false в Rust, ENABLE_NS_ASSERTIONS=NO в Swift Release."
@@ -45,28 +157,40 @@
       "tag": "v4.3.0",
       "date": "2026-12-24",
       "complete": false,
-      "platforms": ["macos"],
+      "platforms": [
+        "macos",
+        "windows"
+      ],
       "title": {
         "en": "Vault & E2EE Hardening, MCP Parity & Honest Release",
         "ru": "Укрепление Vault и E2EE, паритет MCP и честный релиз"
       },
       "items": [
         {
-          "t": { "en": "Vault & E2EE Hardening", "ru": "Укрепление Vault и E2EE" },
+          "t": {
+            "en": "Vault & E2EE Hardening",
+            "ru": "Укрепление Vault и E2EE"
+          },
           "d": {
             "en": "Atomic 0600 file permissions, PBKDF2-HMAC-SHA256 (600k iterations, 12+ char passwords) for sync v2, tombstones, and allowedCommands allowlist for secret_exec.",
             "ru": "Атомарные права 0600, PBKDF2-HMAC-SHA256 (600k итераций, пароль 12+ символов) для sync v2, tombstones и allowlist команд allowedCommands для secret_exec."
           }
         },
         {
-          "t": { "en": "MCP v3 Parity & Pre-Tool Hooks", "ru": "Паритет MCP v3 и Pre-Tool Hooks" },
+          "t": {
+            "en": "MCP v3 Parity & Pre-Tool Hooks",
+            "ru": "Паритет MCP v3 и Pre-Tool Hooks"
+          },
           "d": {
             "en": "Unified AGENTS.md markers, Cursor alwaysApply frontmatter, PreToolUse hook generator protecting .env/.vault.key, and clearer permission errors.",
             "ru": "Единые маркеры AGENTS.md, frontmatter alwaysApply для Cursor, генератор PreToolUse-хуков для защиты .env/.vault.key и понятные ошибки прав."
           }
         },
         {
-          "t": { "en": "Monolith Refactoring & Cleanup", "ru": "Рефакторинг монолитов и чистка" },
+          "t": {
+            "en": "Monolith Refactoring & Cleanup",
+            "ru": "Рефакторинг монолитов и чистка"
+          },
           "d": {
             "en": "Split large Swift/Rust/React modules, removed unused Supabase auth code and javascript-obfuscator, aligned EULA docs.",
             "ru": "Разбиты крупные файлы Swift/Rust/React, удалён неиспользуемый код Supabase и javascript-obfuscator, выровнена документация EULA."
@@ -78,21 +202,30 @@
       "tag": "v4.2.0",
       "date": "2026-12-24",
       "complete": false,
-      "platforms": ["macos"],
+      "platforms": [
+        "macos",
+        "windows"
+      ],
       "title": {
         "en": "Folder Sync, Analytics & Early Access Mode",
         "ru": "Синхронизация через папку, аналитика и Early Access"
       },
       "items": [
         {
-          "t": { "en": "Encrypted Folder Sync", "ru": "Зашифрованная синхронизация через папку" },
+          "t": {
+            "en": "Encrypted Folder Sync",
+            "ru": "Зашифрованная синхронизация через папку"
+          },
           "d": {
             "en": "Cross-device encrypted contextkey-sync.ckbackup exchange via iCloud, Google Drive, Dropbox, or Git.",
             "ru": "Обмен зашифрованным бандлом contextkey-sync.ckbackup между устройствами через iCloud, Drive, Dropbox или Git."
           }
         },
         {
-          "t": { "en": "Today Screen & Analytics", "ru": "Экран «Сегодня» и аналитика" },
+          "t": {
+            "en": "Today Screen & Analytics",
+            "ru": "Экран «Сегодня» и аналитика"
+          },
           "d": {
             "en": "Redesigned decision queue, categorized tech stack, structured About Me, and interactive analytics.",
             "ru": "Обновлённая очередь решений, категоризированный стек технологий, структурированный профиль и интерактивная аналитика."
@@ -103,15 +236,21 @@
     {
       "tag": "v2.1.2",
       "date": "2026-12-21",
-      "complete": true,
-      "platforms": ["macos", "windows"],
+      "complete": false,
+      "platforms": [
+        "macos",
+        "windows"
+      ],
       "title": {
         "en": "Public Stability Release",
         "ru": "Стабильный публичный релиз"
       },
       "items": [
         {
-          "t": { "en": "Critical Fixes & AI Profile Import", "ru": "Критические фиксы и импорт AI-профиля" },
+          "t": {
+            "en": "Critical Fixes & AI Profile Import",
+            "ru": "Критические фиксы и импорт AI-профиля"
+          },
           "d": {
             "en": "Signed Windows installers (.exe/.msi), macOS DMG/ZIP, SHA256SUMS, and updater manifest latest.json.",
             "ru": "Установщики Windows (.exe/.msi), macOS DMG/ZIP, SHA256SUMS и манифест автообновлений latest.json."
@@ -123,14 +262,21 @@
       "tag": "v2.1.1",
       "date": "2026-12-18",
       "complete": true,
-      "platforms": ["macos", "windows"],
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
       "title": {
         "en": "Maintenance & Packaging Fixes",
         "ru": "Техническое обновление и фиксы сборки"
       },
       "items": [
         {
-          "t": { "en": "Installer & MCP Stability", "ru": "Стабильность установщиков и MCP" },
+          "t": {
+            "en": "Installer & MCP Stability",
+            "ru": "Стабильность установщиков и MCP"
+          },
           "d": {
             "en": "Refined Desktop packaging, localization strings, and cross-platform helper resolution.",
             "ru": "Улучшена упаковка Desktop, локализация и поиск локального MCP-хелпера на всех ОС."
@@ -142,14 +288,21 @@
       "tag": "v2.1.0",
       "date": "2026-12-15",
       "complete": true,
-      "platforms": ["macos", "windows"],
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
       "title": {
         "en": "Desktop Parity & Secrets Vault",
         "ru": "Паритет Desktop и Secrets Vault"
       },
       "items": [
         {
-          "t": { "en": "AES-256-GCM Vault & Redacted Exec", "ru": "AES-256-GCM сейф и запуск с [REDACTED]" },
+          "t": {
+            "en": "AES-256-GCM Vault & Redacted Exec",
+            "ru": "AES-256-GCM сейф и запуск с [REDACTED]"
+          },
           "d": {
             "en": "Local encrypted API key storage with secret_list, secret_export_env (0600), and secret_exec output scrubbing.",
             "ru": "Локальное зашифрованное хранение ключей с инструментами secret_list, secret_export_env (0600) и очисткой вывода secret_exec."
