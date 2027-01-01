@@ -1,7 +1,7 @@
 {
-  "token": "EA1.eyJlbmFibGVkIjp0cnVlLCJleHAiOjE3OTk5MzQ0NzcsImlhdCI6MTc5ODcyNDg3NywibWVzc2FnZSI6IkVhcmx5IEFjY2VzcyBpcyBhY3RpdmUiLCJ2IjoxfQ.js73n9G7r8XGsfF3Le9UiwoQhXQWS3bzAL8qQCipclmR-EkTGlVSM1pQAnmJGEW8nym6IsKjtE5BxNzUrPbxBQ",
+  "token": "EA1.eyJlbmFibGVkIjp0cnVlLCJleHAiOjE4MDAwMjMwNDksImlhdCI6MTc5ODgxMzQ0OSwibWVzc2FnZSI6IkVhcmx5IEFjY2VzcyBpcyBhY3RpdmUiLCJ2IjoxfQ.mOX0hX8yK5cBuBWMGfQ7VZBYw7h5C3Rmrj0T4_HcTZO4vN__Eero-3bOAZA3pMySB3bbC9eFbixHaCzGvMHrDw",
   "enabled": true,
-  "iat": 1798724877,
-  "exp": 1799934477,
+  "iat": 1798813449,
+  "exp": 1800023049,
   "message": "Early Access is active"
 }
